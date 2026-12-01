@@ -1,0 +1,98 @@
+{
+  "output": "example_gallery.pdf",
+  "new": {"width": 595, "height": 842, "pages": 1},
+  "blocks": [
+    {"page": 1, "x": 60, "y": 40, "size": 12, "leading": 2.6,
+     "lines": [
+       "실선 밑줄과 점선 밑줄, 파선 밑줄을 긋는다",
+       "겹밑줄과 물결 밑줄, 굵은 밑줄도 긋는다",
+       "방점을 찍고 형광펜을 칠하고 취소선을 긋는다",
+       "동그라미와 네모와 세모로 낱말을 두른다",
+       "앞 구절에서 뒤 구절로 곡선 화살표를 잇는다"
+     ]}
+  ],
+  "marks": [
+    {"type": "underline", "find": "실선 밑줄"},
+    {"type": "underline", "find": "점선 밑줄", "style": "dot", "color": "red"},
+    {"type": "underline", "find": "파선 밑줄", "style": "dash", "color": "blue"},
+    {"type": "underline", "find": "겹밑줄", "style": "double"},
+    {"type": "underline", "find": "물결 밑줄", "style": "wave", "color": "red"},
+    {"type": "underline", "find": "굵은 밑줄", "style": "thick", "color": "purple"},
+    {"type": "dots", "find": "방점"},
+    {"type": "highlight", "find": "형광펜"},
+    {"type": "strike", "find": "취소선"},
+    {"type": "circle", "find": "동그라미", "color": "red"},
+    {"type": "box", "find": "네모", "radius": 3, "color": "blue"},
+    {"type": "triangle", "find": "세모", "color": "green"},
+    {"type": "bracket", "side": "bottom", "from": "화살표를 잇는다", "shape": "square", "text": "아래 묶음", "size": 7},
+    {"type": "arrow", "from": {"find": "앞 구절", "at": "bottom-center", "dy": 2},
+     "to": {"find": "뒤 구절", "at": "bottom-center", "dy": 2}, "curve": -14, "text": "호응", "text_at": "bottom-center", "size": 7.5},
+    {"type": "bracket", "side": "right", "shape": "curly", "from": "실선 밑줄과", "to": "겹밑줄과", "depth": 9, "text": "밑줄 여섯 가지"},
+    {"type": "bracket", "side": "right", "shape": "round", "from": "방점을 찍고", "to": "동그라미와", "text": "둥근 묶음"},
+
+    {"type": "note", "text": "화살표: 방향과 각도", "at": [60, 205], "color": "black", "size": 9.5, "bold": true},
+    {"type": "arrow", "at": [80, 240], "dir": "right", "length": 26},
+    {"type": "arrow", "at": [125, 240], "dir": "left", "length": 26},
+    {"type": "arrow", "at": [165, 240], "dir": "up", "length": 26},
+    {"type": "arrow", "at": [195, 240], "dir": "down", "length": 26},
+    {"type": "arrow", "at": [235, 240], "angle": 30, "length": 28, "color": "red"},
+    {"type": "arrow", "at": [275, 240], "angle": 135, "length": 28, "color": "red"},
+    {"type": "arrow", "at": [315, 240], "angle": 250, "length": 28, "color": "red"},
+    {"type": "arrow", "at": [355, 240], "dir": "right", "length": 28, "head": "both", "color": "blue"},
+    {"type": "arrow", "at": [400, 240], "dir": "right", "length": 28, "head_style": "open", "style": "dash", "color": "blue"},
+    {"type": "arrow", "at": [445, 240], "dir": "right", "length": 30, "block": true, "color": "green"},
+    {"type": "arrow", "at": [495, 240], "dir": "left", "length": 30, "block": true, "fill": true, "color": "purple"},
+    {"type": "arrow", "at": [535, 240], "angle": 60, "length": 30, "head_style": "dot", "color": "gray"},
+
+    {"type": "note", "text": "도형 기호", "at": [60, 272], "color": "black", "size": 9.5, "bold": true},
+    {"type": "circle", "at": [70, 300], "size": 12},
+    {"type": "circle", "at": [95, 300], "size": 12, "fill": true, "text": "1"},
+    {"type": "circle", "at": [122, 300], "size": 14, "color": "red", "text": "㉠"},
+    {"type": "triangle", "at": [150, 301], "size": 13, "color": "green"},
+    {"type": "triangle", "at": [175, 299], "size": 13, "angle": 180, "fill": true, "color": "green"},
+    {"type": "triangle", "at": [200, 300], "size": 13, "angle": 90, "fill": true, "color": "orange"},
+    {"type": "square", "at": [227, 300], "size": 15, "color": "blue"},
+    {"type": "square", "at": [252, 300], "size": 15, "fill": true, "color": "blue"},
+    {"type": "diamond", "at": [279, 300], "size": 14, "color": "purple"},
+    {"type": "star", "at": [305, 300], "size": 15, "fill": true, "color": "orange"},
+    {"type": "check", "at": [330, 300], "size": 12, "color": "red"},
+    {"type": "cross", "at": [353, 300], "size": 11, "color": "red"},
+    {"type": "note", "text": "세로 글씨", "at": [400, 300], "rotate": 90, "color": "gray"},
+    {"type": "note", "text": "테두리 주석", "at": {"xy": [440, 292]}, "frame": true, "fill": "lightyellow", "color": "orange", "text_color": "black"},
+
+    {"type": "table", "x": 60, "y": 330, "width": 475, "title": "갈등 구조", "cols": [1.1, 2, 2, 2],
+     "header_row": true, "header_col": true, "aligns": ["center", "center", "center", "left"],
+     "rows": [
+       ["구분", "인물 A", "인물 B", "의미"],
+       ["가치관", "전통 질서 중시", "근대적 합리 추구", {"text": "두 인물의 대립은 세대 갈등이자 시대 변화의 축도이다.", "rowspan": 2}],
+       ["태도", "체념과 순응", "저항과 모색"],
+       ["결말", {"text": "화해 없이 열린 결말로 끝남", "colspan": 2, "fill": "lightyellow"}, {"text": "여운", "align": "center", "color": "red"}]
+     ]},
+
+    {"type": "note", "text": "시상 전개", "at": [60, 470], "color": "black", "size": 9.5, "bold": true},
+    {"type": "flow", "id": "f", "x": 60, "y": 488, "width": 475, "gap": 24,
+     "items": [
+       {"title": "기", "text": "이별의 상황 가정"},
+       {"title": "승", "text": "임에 대한 축복"},
+       {"title": "전", "text": "희생적 사랑"},
+       {"title": "결", "text": "슬픔의 극복"}
+     ],
+     "labels": ["심화", "", "전환"]},
+    {"type": "arrow", "from": {"ref": "f.4", "at": "bottom-center", "dy": 3}, "to": {"ref": "f.1", "at": "bottom-center", "dy": 3},
+     "curve": 22, "style": "dash", "color": "red", "text": "수미상관", "text_at": "bottom-center"},
+
+    {"type": "note", "text": "인물 관계도", "at": [60, 590], "color": "black", "size": 9.5, "bold": true},
+    {"type": "textbox", "id": "a", "x": 80, "y": 640, "width": 90, "title": "나", "text": "서술자, 관찰자"},
+    {"type": "textbox", "id": "b", "x": 250, "y": 610, "width": 90, "text": "아버지", "fill": "lightblue"},
+    {"type": "textbox", "id": "c", "x": 250, "y": 690, "width": 90, "text": "어머니", "fill": "lightyellow", "radius": 14},
+    {"type": "textbox", "id": "d", "x": 430, "y": 645, "width": 100, "text": "권 씨\n(세입자)", "style": "dash"},
+    {"type": "arrow", "from": {"ref": "a"}, "to": {"ref": "b"}, "text": "존경", "size": 7.5},
+    {"type": "arrow", "from": {"ref": "a"}, "to": {"ref": "c"}, "text": "연민", "size": 7.5, "text_at": "bottom-center"},
+    {"type": "arrow", "from": {"ref": "b"}, "to": {"ref": "c"}, "head": "both", "text": "갈등", "color": "red", "size": 7.5},
+    {"type": "arrow", "from": {"ref": "b"}, "to": {"ref": "d"}, "style": "dot", "text": "동정", "size": 7.5},
+    {"type": "arrow", "from": {"ref": "d"}, "to": {"ref": "c"}, "curve": -18, "head_style": "open", "color": "purple", "text": "부탁", "size": 7.5, "text_at": "bottom-center"},
+
+    {"type": "flow", "x": 60, "y": 745, "width": 475, "connector": "block", "size": 8.5, "pad": 4,
+     "items": ["발단", "전개", "위기", "절정", "결말"], "fill": "lightgray"}
+  ]
+}

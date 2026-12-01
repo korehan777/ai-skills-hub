@@ -1,0 +1,59 @@
+{
+  "output": "example_out.pdf",
+  "new": {"width": 595, "height": 842, "pages": 1},
+  "blocks": [
+    {"page": 1, "x": 90, "y": 250, "size": 13, "leading": 2.5, "blank": 1.2,
+     "lines": [
+       "나 보기가 역겨워",
+       "가실 때에는",
+       "말없이 고이 보내 드리우리다",
+       "",
+       "영변에 약산",
+       "진달래꽃",
+       "아름 따다 가실 길에 뿌리우리다",
+       "",
+       "가시는 걸음 걸음",
+       "놓인 그 꽃을",
+       "사뿐히 즈려밟고 가시옵소서",
+       "",
+       "나 보기가 역겨워",
+       "가실 때에는",
+       "죽어도 아니 눈물 흘리우리다"
+     ]}
+  ],
+  "marks": [
+    {"type": "table", "page": 1, "x": 90, "y": 60, "width": 330, "title": "작품 개관",
+     "rows": [
+       ["갈래", "현대시, 자유시, 서정시"],
+       ["성격", "전통적, 애상적, 민요적"],
+       ["제재", "임과의 이별"],
+       ["주제", "이별의 정한과 그 승화"],
+       ["특징", "① 7·5조 3음보의 민요적 율격을 사용함.\n② 수미상관의 구조로 주제를 강조하고 안정감을 줌.\n③ 반어적 표현으로 이별의 슬픔을 드러냄."]
+     ]},
+
+    {"type": "underline", "find": "말없이 고이 보내 드리우리다"},
+    {"type": "note", "text": "체념과 인고의 태도", "at": {"find": "말없이 고이 보내 드리우리다", "at": "bottom-left", "dx": 12}},
+    {"type": "note", "marker": true, "text": "1연: 이별의 상황을 가정하고 체념함.",
+     "at": {"find": "말없이 고이 보내 드리우리다", "at": "right", "dx": 14}},
+
+    {"type": "bracket", "side": "right", "from": "영변에 약산", "to": "진달래꽃",
+     "text": "공간적 배경: 영변 약산\n소재: 진달래꽃(화자의 분신)"},
+    {"type": "box", "find": "진달래꽃"},
+    {"type": "underline", "find": "뿌리우리다", "in": "아름 따다 가실 길에 뿌리우리다"},
+    {"type": "arrow", "from": {"find": "진달래꽃", "at": "bottom-center", "dy": 3},
+     "to": {"find": "뿌리우리다", "in": "아름 따다 가실 길에 뿌리우리다", "at": "top-left", "dx": 6, "dy": -2},
+     "via": "v"},
+    {"type": "note", "text": "임을 향한 축복이자 헌신", "at": {"find": "뿌리우리다", "in": "아름 따다 가실 길에 뿌리우리다", "at": "bottom-right"}},
+
+    {"type": "underline", "find": "사뿐히 즈려밟고"},
+    {"type": "note", "text": "모순된 표현 → 원망과 사랑의 공존", "at": {"find": "사뿐히 즈려밟고", "at": "bottom-left"}},
+
+    {"type": "bracket", "side": "left", "from": {"find": "나 보기가 역겨워", "nth": 1},
+     "to": {"find": "나 보기가 역겨워", "nth": 2}, "gap": 10, "depth": 10, "text": "수미\n상관"},
+
+    {"type": "underline", "find": "죽어도 아니 눈물 흘리우리다", "double": true},
+    {"type": "note", "text": "반어법: 슬픔의 극한을 드러냄.", "at": {"find": "죽어도 아니 눈물 흘리우리다", "at": "bottom-left", "dy": 2}},
+    {"type": "note", "marker": true, "text": "4연: 이별의 정한을 극복함.",
+     "at": {"find": "죽어도 아니 눈물 흘리우리다", "at": "right", "dx": 14}}
+  ]
+}

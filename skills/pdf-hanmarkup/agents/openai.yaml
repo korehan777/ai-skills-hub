@@ -1,0 +1,5 @@
+interface:
+  display_name: "PDF 한마크업"
+  short_description: "PDF에 문학 분석 표시·표·흐름도 그리기"
+policy:
+  allow_implicit_invocation: true
