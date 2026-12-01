@@ -36,6 +36,37 @@ Copy-Item -Recurse ai-skills-hub\skills\pdf-hanmarkup "$env:USERPROFILE\.codex\s
 
 복사한 뒤 새 세션을 열면 스킬이 잡힌다.
 
+## 제거
+
+스킬은 폴더 하나이므로 그 폴더를 지우면 제거된다. 지운 뒤 새 세션을 열면 목록에서 사라진다(이미 열려 있는 세션에는 끝날 때까지 남아 보일 수 있다). 아래는 `pdf-hanmarkup`을 지우는 보기이고, 다른 스킬은 이름만 바꾸면 된다.
+
+맥·리눅스:
+
+```bash
+rm -rf ~/.claude/skills/pdf-hanmarkup
+rm -rf ~/.codex/skills/pdf-hanmarkup
+```
+
+윈도우(PowerShell):
+
+```powershell
+Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\pdf-hanmarkup"
+Remove-Item -Recurse -Force "$env:USERPROFILE\.codex\skills\pdf-hanmarkup"
+```
+
+이 저장소에서도 없애려면 내려받은 저장소 폴더 안에서 실행하고, 위 스킬 표에서 그 줄도 지운다. 커밋 기록에는 남으므로 나중에 되살릴 수 있다.
+
+```bash
+git rm -r skills/pdf-hanmarkup
+git commit -m "Remove pdf-hanmarkup skill"
+git push origin main
+```
+
+참고:
+
+- 저장소에 남겨 두면 컴퓨터에서 지워도 언제든 다시 복사해 설치할 수 있다. 잠시 안 쓰는 정도라면 컴퓨터 쪽만 지운다.
+- `pip`로 설치한 PyMuPDF는 스킬과 별개라 그대로 남는다. 다른 작업에서 쓰고 있을 수 있으니 따로 확인하고 지운다.
+
 ## pdf-hanmarkup 준비물
 
 파이썬 3.9 이상과 PyMuPDF.
