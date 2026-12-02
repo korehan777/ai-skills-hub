@@ -1,0 +1,5 @@
+interface:
+  display_name: "Playground"
+  short_description: "조작 패널·실시간 미리보기·프롬프트 복사가 있는 HTML 플레이그라운드 만들기"
+policy:
+  allow_implicit_invocation: true

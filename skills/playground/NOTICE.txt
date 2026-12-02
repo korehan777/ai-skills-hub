@@ -1,0 +1,14 @@
+playground
+Copyright 2026 korehan777
+
+This skill is a modified version of the "playground" plugin skill from
+https://github.com/anthropics/claude-plugins-official (plugins/playground),
+Copyright Anthropic, licensed under the Apache License, Version 2.0 (LICENSE.txt).
+Upstream commit: 9555ab2ea7f859f614e6302923fc9a4b559c3f99 (2026-12-01)
+
+Changes from upstream:
+- Moved templates/ to references/ to match this repository's layout.
+- SKILL.md: OS-aware "open in browser" step (macOS/Windows/Linux, no-shell
+  fallback), agent-neutral wording, "write UI and prompt in the user's
+  language" rule, license field.
+- Added agents/openai.yaml (OpenAI Codex metadata).
