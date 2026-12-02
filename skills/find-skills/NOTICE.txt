@@ -1,0 +1,8 @@
+find-skills
+From https://github.com/vercel-labs/skills (skills/find-skills), Copyright (c) 2026 Vercel, Inc.,
+MIT License (LICENSE.txt).
+Upstream commit: e097e34892e30a76539f93a228a84a321321c2f7 (2026-12-02)
+
+Changes from upstream:
+- SKILL.md unchanged.
+- Added agents/openai.yaml (OpenAI Codex metadata) and LICENSE.txt.

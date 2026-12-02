@@ -1,0 +1,5 @@
+interface:
+  display_name: "HyperFrames CLI"
+  short_description: "HyperFrames 명령 실행(만들기·검사·미리보기·렌더)"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Find Skills"
+  short_description: "필요한 일에 맞는 스킬을 찾아 설치(npx skills)"
+policy:
+  allow_implicit_invocation: true

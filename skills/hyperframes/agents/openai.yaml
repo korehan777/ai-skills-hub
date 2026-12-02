@@ -1,0 +1,5 @@
+interface:
+  display_name: "HyperFrames"
+  short_description: "HTML로 영상 만들기(HyperFrames) — hyperframes-cli의 짝 스킬"
+policy:
+  allow_implicit_invocation: true

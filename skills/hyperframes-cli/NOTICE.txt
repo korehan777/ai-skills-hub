@@ -1,0 +1,12 @@
+hyperframes-cli
+From https://github.com/heygen-com/hyperframes (skills/hyperframes-cli), Copyright 2026 HeyGen, Inc.,
+licensed under the Apache License, Version 2.0 (LICENSE.txt).
+Bundled fonts under assets/ keep their own SIL Open Font License files.
+Upstream commit: 3559702f5ea99e41e8505b60c25ae1c06cfffac8 (2026-12-02)
+
+Changes from upstream:
+- Files unchanged.
+- Added agents/openai.yaml (OpenAI Codex metadata), LICENSE.txt and this NOTICE.txt.
+hyperframes-cli and hyperframes must be installed side by side in the same
+skills folder: hyperframes-cli runs every command through
+hyperframes/scripts/plugin-cli.mjs and reads hyperframes/references/.

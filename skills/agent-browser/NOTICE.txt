@@ -1,0 +1,11 @@
+agent-browser
+From https://github.com/vercel-labs/agent-browser (skills/agent-browser), Copyright 2025 Vercel Inc.,
+licensed under the Apache License, Version 2.0 (LICENSE.txt).
+Upstream commit: 1db5fe0ee5fb66edeed895fff9f562276d8329ee (2026-12-02)
+
+Changes from upstream:
+- SKILL.md: removed the "hidden: true" frontmatter line. Claude Code ignores it,
+  and claude.ai skill uploads reject unknown frontmatter fields.
+- Added agents/openai.yaml (OpenAI Codex metadata) and LICENSE.txt.
+This skill is a discovery stub: the agent-browser CLI (npm package
+"agent-browser") must be installed separately and serves the full guides.

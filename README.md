@@ -10,6 +10,9 @@ Claude Code와 OpenAI Codex에서 함께 쓰는 스킬 모음. 각 스킬은 `sk
 | [pdf-hanmarkup](skills/pdf-hanmarkup/SKILL.md) | PDF에 문학 작품 분석 표시(밑줄·도형·묶음선·화살표·주석)와 표·흐름도·관계도 그리기 |
 | [playground](skills/playground/SKILL.md) | 조작 패널·실시간 미리보기·프롬프트 복사가 있는 HTML 플레이그라운드 만들기 |
 | [karpathy-guidelines](skills/karpathy-guidelines/SKILL.md) | 코드를 짜거나 고칠 때 흔한 실수를 막는 행동 지침(가정 밝히기·단순하게·필요한 곳만·검증 기준) |
+| [find-skills](skills/find-skills/SKILL.md) | 하고 싶은 일에 맞는 스킬을 찾아 주고 설치 명령까지 안내 |
+| [agent-browser](skills/agent-browser/SKILL.md) | AI가 브라우저를 직접 조작(페이지 열기·클릭·입력·스크린샷·자료 추출). 별도 프로그램 필요 |
+| [hyperframes-cli](skills/hyperframes-cli/SKILL.md) | HTML로 영상을 만드는 HyperFrames의 명령 실행(검사·미리보기·렌더). 짝 스킬 [hyperframes](skills/hyperframes/SKILL.md)와 함께 설치 |
 
 ## 설치
 
@@ -37,6 +40,8 @@ Copy-Item -Recurse ai-skills-hub\skills\pdf-hanmarkup "$env:USERPROFILE\.codex\s
 ```
 
 복사한 뒤 새 세션을 열면 스킬이 잡힌다.
+
+> Codex 최신판의 공식 개인 스킬 위치는 `~/.agents/skills`(윈도우 `%USERPROFILE%\.agents\skills`)이다. 위 표의 `~/.codex/skills`도 아직 읽지만 예전 위치라 앞으로 빠질 수 있다. 아래 find-skills·agent-browser·hyperframes 절은 새 위치로 적었다. 같은 스킬을 두 곳에 다 넣지는 않는다(Codex가 둘 다 목록에 띄운다).
 
 ## 제거
 
@@ -223,3 +228,277 @@ perl -0pi -e 's/\n?<!-- karpathy-guidelines:start -->.*?<!-- karpathy-guidelines
 ### 출처
 
 Claude Code 플러그인 `andrej-karpathy-skills@karpathy-skills`([forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills), MIT)의 스킬과 CLAUDE.md를 이 저장소 형식에 맞게 옮긴 것이다. 카파시 본인이 만들거나 보증한 것은 아니다. 바뀐 점은 [NOTICE.txt](skills/karpathy-guidelines/NOTICE.txt)에 있다. 플러그인판을 이미 설치했다면 같은 지침이 두 번 잡히니 하나만 남긴다(`/plugin uninstall andrej-karpathy-skills@karpathy-skills`).
+
+## 컴퓨터에서 명령을 실행하는 스킬 공통 안내 (find-skills·agent-browser·hyperframes)
+
+이 세 스킬은 AI가 **내 컴퓨터에서 명령(`npx`, CLI)을 실행**해야 동작한다. 그래서 쓸 수 있는 곳이 정해져 있다.
+
+| | 쓸 수 있음 | 쓸 수 없음 |
+|---|---|---|
+| Claude | Claude Code (터미널, VS Code, Claude 데스크톱 앱의 Code) | claude.ai 웹·모바일 채팅에 zip 업로드 |
+| OpenAI | Codex (CLI, IDE 확장, Codex 앱·ChatGPT 데스크톱 앱 안의 Codex) | ChatGPT 웹·모바일 채팅에 zip 업로드 |
+
+Codex가 없다면 Codex 앱을 받거나, 터미널에서 `npm i -g @openai/codex`로 CLI를 설치한다(맥·윈도우 같음). Codex가 명령 실행이나 인터넷 접속 승인을 물으면 허용해야 진행된다.
+
+설치는 모두 이 저장소를 먼저 내려받는 데서 시작한다. 이미 받았다면 그 폴더에서 `git pull`로 최신본을 받는다.
+
+```bash
+git clone https://github.com/korehan777/ai-skills-hub.git
+```
+
+## find-skills 사용법
+
+"이런 일 하는 스킬 있어?"라고 물으면 스킬 모음 사이트(skills.sh)와 `npx skills find`로 찾아, 설치 수·출처를 확인한 뒤 후보와 설치 명령을 알려 준다.
+
+### 준비물
+
+Node.js(`npx`가 들어 있다). 이미 있으면 건너뛴다(`node --version`으로 확인).
+
+| 맥 | 윈도우(PowerShell) |
+|---|---|
+| `brew install node` | `winget install OpenJS.NodeJS.LTS` |
+
+### 설치
+
+맥:
+
+```bash
+mkdir -p ~/.claude/skills ~/.agents/skills
+cp -R ai-skills-hub/skills/find-skills ~/.claude/skills/    # Claude Code
+cp -R ai-skills-hub/skills/find-skills ~/.agents/skills/    # Codex
+```
+
+윈도우(PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills", "$env:USERPROFILE\.agents\skills" | Out-Null
+Copy-Item -Recurse ai-skills-hub\skills\find-skills "$env:USERPROFILE\.claude\skills\"   # Claude Code
+Copy-Item -Recurse ai-skills-hub\skills\find-skills "$env:USERPROFILE\.agents\skills\"   # Codex
+```
+
+쓰는 쪽에만 넣어도 된다. 새 세션부터 잡힌다.
+
+### 쓰는 법
+
+| | 부르는 법 |
+|---|---|
+| Claude Code | `/find-skills 찾는 내용` |
+| OpenAI Codex | `$find-skills 찾는 내용` (또는 `/skills`에서 고르기) |
+
+"~하는 스킬 있어?", "~ 도와줄 스킬 찾아 줘"처럼 말하면 이름을 대지 않아도 쓴다.
+
+```text
+/find-skills 한글(HWPX) 문서를 만들거나 고치는 스킬 있어?
+$find-skills 유튜브 영상 자막을 정리하는 스킬 찾아 줘
+```
+
+- 찾은 스킬은 그 자리에서 `npx skills add <저장소@스킬> -g -y`로 바로 설치할 수도 있다. 이렇게 설치한 스킬은 이 저장소 밖에 깔리므로, 계속 쓸 스킬이면 "이 저장소에 옮겨 줘"라고 해서 여기 모아 두는 편이 관리하기 쉽다.
+- 아무나 올린 스킬도 검색된다. 설치 수가 적거나 출처가 낯선 스킬은 내용을 먼저 확인한다.
+
+### 제거
+
+맥:
+
+```bash
+rm -rf ~/.claude/skills/find-skills ~/.agents/skills/find-skills
+```
+
+윈도우(PowerShell):
+
+```powershell
+Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\find-skills", "$env:USERPROFILE\.agents\skills\find-skills" -ErrorAction SilentlyContinue
+```
+
+`npx skills add`로 따로 설치한 스킬은 그대로 남는다. 목록은 `npx skills list -g`, 지우기는 `npx skills remove --global <스킬이름>`(맥·윈도우 같음). Node.js는 다른 데서도 쓰므로 그대로 둔다.
+
+출처: [vercel-labs/skills](https://github.com/vercel-labs/skills)의 `find-skills`(MIT). 바뀐 점은 [NOTICE.txt](skills/find-skills/NOTICE.txt).
+
+## agent-browser 사용법
+
+AI가 크롬(Chrome for Testing)을 직접 띄워 페이지 열기·클릭·입력·스크린샷·자료 추출·웹앱 시험을 한다. 이 스킬은 안내문일 뿐이고, 실제 일은 **agent-browser 프로그램(CLI)**이 한다. 프로그램을 먼저 깔아야 한다.
+
+> 주의: 이 스킬은 "브라우저 일에는 다른 도구보다 agent-browser를 먼저 쓰라"고 적혀 있다. 설치하면 Claude Code는 웹 작업에 Claude in Chrome(내 크롬, 내 로그인) 대신 이 별도 브라우저를 쓰려 한다. 내 크롬으로 하는 쪽이 좋다면 설치하지 않는다.
+
+### 준비물
+
+Node.js(위 find-skills 준비물과 같음)와 agent-browser 프로그램.
+
+맥:
+
+```bash
+npm install -g agent-browser        # 또는 brew install agent-browser
+agent-browser install               # 전용 크롬 내려받기(처음 한 번)
+agent-browser --version             # 확인
+```
+
+윈도우(PowerShell):
+
+```powershell
+npm install -g agent-browser
+agent-browser install               # 전용 크롬 내려받기(처음 한 번)
+agent-browser --version             # 확인
+```
+
+### 설치
+
+맥:
+
+```bash
+mkdir -p ~/.claude/skills ~/.agents/skills
+cp -R ai-skills-hub/skills/agent-browser ~/.claude/skills/    # Claude Code
+cp -R ai-skills-hub/skills/agent-browser ~/.agents/skills/    # Codex
+```
+
+윈도우(PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills", "$env:USERPROFILE\.agents\skills" | Out-Null
+Copy-Item -Recurse ai-skills-hub\skills\agent-browser "$env:USERPROFILE\.claude\skills\"   # Claude Code
+Copy-Item -Recurse ai-skills-hub\skills\agent-browser "$env:USERPROFILE\.agents\skills\"   # Codex
+```
+
+### 쓰는 법
+
+| | 부르는 법 |
+|---|---|
+| Claude Code | `/agent-browser 할 일` |
+| OpenAI Codex | `$agent-browser 할 일` (또는 `/skills`에서 고르기) |
+
+"웹사이트 열어서 ~해 줘", "스크린샷 찍어 줘", "이 페이지에서 표를 뽑아 줘"처럼 말하면 저절로 쓴다.
+
+```text
+/agent-browser 기상청 날씨누리에서 서울 주간 예보를 열어 스크린샷으로 저장해 줘.
+$agent-browser 우리 카페 첫 화면을 열어 깨진 링크가 있는지 점검해 줘.
+```
+
+AI는 먼저 `agent-browser skills get core`로 설치된 판에 맞는 자세한 사용법을 읽은 뒤 일한다. 전용 크롬은 내 크롬과 따로 돌아가므로 로그인이 필요한 사이트는 그 안에서 다시 로그인해야 한다(로그인 상태는 `~/.agent-browser`에 암호화해 저장).
+
+### 제거
+
+맥:
+
+```bash
+rm -rf ~/.claude/skills/agent-browser ~/.agents/skills/agent-browser   # 스킬
+npm uninstall -g agent-browser          # 프로그램 (brew로 깔았다면 brew uninstall agent-browser)
+rm -rf ~/.agent-browser                 # 전용 크롬·설정·저장된 로그인
+```
+
+윈도우(PowerShell):
+
+```powershell
+Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\agent-browser", "$env:USERPROFILE\.agents\skills\agent-browser" -ErrorAction SilentlyContinue   # 스킬
+npm uninstall -g agent-browser          # 프로그램
+Remove-Item -Recurse -Force "$env:USERPROFILE\.agent-browser"   # 전용 크롬·설정·저장된 로그인
+```
+
+마지막 줄은 저장해 둔 로그인 정보까지 지운다. 프로그램만 잠시 안 쓸 거라면 남겨 둔다.
+
+출처: [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser)의 `skills/agent-browser`(Apache-2.0). 바뀐 점은 [NOTICE.txt](skills/agent-browser/NOTICE.txt).
+
+## hyperframes 사용법 (hyperframes-cli + hyperframes)
+
+HeyGen이 만든 HyperFrames는 HTML로 장면을 짜서 MP4 영상으로 렌더하는 도구다. 홍보 영상·설명 영상·세로 쇼츠·자막·차트 애니메이션 등을 만든다.
+
+- `hyperframes-cli`: HyperFrames 명령(만들기·검사·미리보기·렌더)을 다루는 스킬.
+- `hyperframes`: 영상 만드는 규칙과 작업 순서를 담은 기본 스킬. **hyperframes-cli는 모든 명령을 이 폴더 안의 실행기(`hyperframes/scripts/plugin-cli.mjs`)로 돌리므로 둘을 반드시 같은 스킬 폴더에 나란히 설치한다.**
+
+### 준비물
+
+Node.js 22.19 이상과 FFmpeg. 영상용 크롬은 처음 쓸 때 저절로 내려받는다.
+
+맥:
+
+```bash
+brew install node ffmpeg
+node --version && ffmpeg -version | head -1    # 확인
+```
+
+윈도우(PowerShell):
+
+```powershell
+winget install OpenJS.NodeJS.LTS
+winget install Gyan.FFmpeg
+# 설치 뒤 PowerShell 창을 새로 열고 확인
+node --version; ffmpeg -version | Select-Object -First 1
+```
+
+### 설치
+
+두 폴더를 함께 복사한다.
+
+맥:
+
+```bash
+mkdir -p ~/.claude/skills ~/.agents/skills
+for s in hyperframes hyperframes-cli; do
+  cp -R ai-skills-hub/skills/$s ~/.claude/skills/    # Claude Code
+  cp -R ai-skills-hub/skills/$s ~/.agents/skills/    # Codex
+done
+```
+
+윈도우(PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills", "$env:USERPROFILE\.agents\skills" | Out-Null
+foreach ($s in "hyperframes", "hyperframes-cli") {
+  Copy-Item -Recurse "ai-skills-hub\skills\$s" "$env:USERPROFILE\.claude\skills\"   # Claude Code
+  Copy-Item -Recurse "ai-skills-hub\skills\$s" "$env:USERPROFILE\.agents\skills\"   # Codex
+}
+```
+
+### 쓰는 법
+
+영상을 만들 빈 폴더(프로젝트 폴더)에서 AI를 열고 부탁한다.
+
+| | 영상 만들기 | 명령 직접 다루기 |
+|---|---|---|
+| Claude Code | `/hyperframes 만들 영상` | `/hyperframes-cli 할 일` |
+| OpenAI Codex | `$hyperframes 만들 영상` | `$hyperframes-cli 할 일` |
+
+"영상 만들어 줘", "렌더해 줘"처럼 말해도 저절로 쓴다.
+
+```text
+/hyperframes 「님의 침묵」을 소개하는 15초짜리 세로(9:16) 영상을 만들어 줘. 제목, 핵심 구절 세 개, 마무리 문구 순서로.
+$hyperframes-cli 지금 프로젝트를 최종 품질로 out.mp4에 렌더해 줘.
+```
+
+흐름:
+
+1. AI가 HTML 장면을 쓰고 `lint`·`check`로 오류를 고친 뒤, 장면 사진(`snapshot`)을 찍어 직접 확인한다.
+2. `preview`로 브라우저 미리보기(Studio) 주소를 알려 준다. 거기서 보고 고칠 점을 말한다.
+3. 됐다고 하면 `render`로 MP4를 만든다.
+
+알아 둘 점:
+
+- 처음에 "HyperFrames에 사용 기록을 보내겠다"고 한 번 묻는다. 싫으면 "아니"라고 하면 된다. 아예 끄려면 `npx hyperframes telemetry disable`(맥·윈도우 같음).
+- 클라우드 렌더, HeyGen 아바타·음성 같은 기능은 HeyGen 계정이나 유료 요금제가 필요하다. 기본 렌더는 내 컴퓨터에서 무료로 된다.
+- 원본에는 짝 스킬이 더 있다(`media-use`·`hyperframes-registry`·`slideshow` 등). 여기엔 기본 둘만 넣었다. AI가 그 이름을 대면 필요할 때 이 저장소에 추가해 달라고 하면 된다.
+
+### 제거
+
+먼저 HyperFrames가 내려받은 영상용 크롬을 지운다(맥·윈도우 같음).
+
+```bash
+npx hyperframes browser clear
+```
+
+맥:
+
+```bash
+for s in hyperframes hyperframes-cli; do
+  rm -rf ~/.claude/skills/$s ~/.agents/skills/$s
+done
+```
+
+윈도우(PowerShell):
+
+```powershell
+foreach ($s in "hyperframes", "hyperframes-cli") {
+  Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\$s", "$env:USERPROFILE\.agents\skills\$s" -ErrorAction SilentlyContinue
+}
+```
+
+- 만든 영상 프로젝트 폴더(안의 `.hyperframes` 포함)는 내 작업물이라 지우지 않는다.
+- FFmpeg·Node.js는 다른 데서도 쓸 수 있어 남겨 둔다. 지우려면 맥은 `brew uninstall ffmpeg`, 윈도우는 `winget uninstall Gyan.FFmpeg`.
+
+출처: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)의 `skills/hyperframes-cli`와 `skills/hyperframes`(Apache-2.0, 글꼴은 각자의 OFL). 바뀐 점은 [hyperframes-cli/NOTICE.txt](skills/hyperframes-cli/NOTICE.txt), [hyperframes/NOTICE.txt](skills/hyperframes/NOTICE.txt).

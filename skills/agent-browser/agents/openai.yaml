@@ -1,0 +1,5 @@
+interface:
+  display_name: "Agent Browser"
+  short_description: "AI가 브라우저를 직접 조작(열기·클릭·입력·스크린샷·추출)"
+policy:
+  allow_implicit_invocation: true
