@@ -10,3 +10,5 @@ Changes from upstream:
   points to references/examples.md.
 - Added references/examples.md (upstream EXAMPLES.md).
 - Added agents/openai.yaml (OpenAI Codex metadata) and LICENSE.txt.
+- Added assets/guidelines.md (upstream CLAUDE.md, retitled and wrapped in
+  start/end markers) for pasting into CLAUDE.md / AGENTS.md.

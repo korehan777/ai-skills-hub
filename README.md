@@ -114,23 +114,112 @@ pip install pymupdf fonttools
 | 3. 필요한 곳만 고치기 | 요청과 관계없는 코드·주석·서식은 손대지 않는다. 자기가 만든 찌꺼기만 치운다 |
 | 4. 목표 중심 실행 | "고쳐 줘"를 "재현 테스트를 만들고 통과시키기"처럼 확인할 수 있는 목표로 바꿔 끝까지 검증한다 |
 
-코드를 쓰거나 고치거나 검토하는 일을 시키면 이름을 대지 않아도 저절로 쓴다. 꼭 쓰게 하려면 직접 부른다.
+원칙별 전후 비교 예시는 [references/examples.md](skills/karpathy-guidelines/references/examples.md)에 있다. 지침은 속도보다 신중함 쪽으로 기울어 있어서, 아주 간단한 일에서는 질문이 늘 수 있다.
+
+### 두 가지 방식 중 하나를 고른다
+
+| | A. 스킬로 설치 | B. 지침 파일에 넣기 |
+|---|---|---|
+| 언제 적용되나 | 코드 작업일 때만 AI가 골라서 읽는다 | 세션마다 처음부터 늘 읽는다 |
+| 장점 | 평소 대화에 끼어들지 않는다. 토큰을 아낀다 | 빠뜨릴 일이 없다. 프로젝트에 넣으면 팀 전체가 같이 쓴다 |
+| Claude | `~/.claude/skills/` (Claude Code), 앱에 zip 업로드 | `CLAUDE.md` |
+| OpenAI | `~/.codex/skills/` (Codex), ChatGPT에 zip 업로드 | `AGENTS.md` (Codex), ChatGPT 프로젝트 지침 |
+
+**둘 다 하지는 않는다.** 같은 지침이 두 번 들어가 토큰만 쓴다. 잘 모르겠으면 A부터 쓰고, 지침을 자꾸 안 지킨다 싶으면 B로 바꾼다.
+
+### A. 스킬로 설치
+
+**Claude Code·Codex**: 위 [설치](#설치)에서 `pdf-hanmarkup`을 `karpathy-guidelines`로 바꿔 실행한다. 코드를 쓰거나 고치거나 검토하는 일을 시키면 이름을 대지 않아도 저절로 쓴다. 꼭 쓰게 하려면 직접 부른다.
 
 | | 부르는 법 |
 |---|---|
-| Claude Code | `/karpathy-guidelines` 뒤에 할 일 |
-| OpenAI Codex | `$karpathy-guidelines` 뒤에 할 일 (또는 `/skills`에서 고르기) |
+| Claude Code | `/karpathy-guidelines 할 일` |
+| OpenAI Codex | `$karpathy-guidelines 할 일` (또는 `/skills`에서 고르기) |
 
 ```text
 /karpathy-guidelines 이 파이썬 스크립트에서 파일명이 중복될 때 덮어쓰는 버그만 고쳐 줘.
 ```
 
-원칙별 전후 비교 예시는 [references/examples.md](skills/karpathy-guidelines/references/examples.md)에 있다.
+**Claude 앱(claude.ai·데스크톱)과 ChatGPT**: 스킬 폴더를 zip으로 묶어 올린다. zip 안의 맨 위에 `karpathy-guidelines/` 폴더 하나가 있어야 한다.
 
-어떤 프로젝트에서 늘 지키게 하려면 `SKILL.md`의 본문(맨 위 `---` 사이 머리말 아래)을 그 프로젝트의 `CLAUDE.md`(Claude Code)나 `AGENTS.md`(Codex)에 붙여 넣는다. 이 경우 지울 때도 그 파일에서 해당 부분을 지운다.
+```powershell
+# 윈도우(PowerShell) — 내려받은 저장소의 바깥 폴더에서
+Compress-Archive -Path ai-skills-hub\skills\karpathy-guidelines -DestinationPath karpathy-guidelines.zip
+```
 
-지침은 속도보다 신중함 쪽으로 기울어 있다. 아주 간단한 일에서는 질문이 늘 수 있다.
+```bash
+# 맥·리눅스
+cd ai-skills-hub/skills && zip -r ../../karpathy-guidelines.zip karpathy-guidelines
+```
 
-제거는 위 [제거](#제거)에서 `pdf-hanmarkup`을 `karpathy-guidelines`로 바꿔 실행한다.
+- Claude 앱: **설정 → 기능(Capabilities) → 스킬(Skills)**에서 zip 업로드
+- ChatGPT: **Skills → Create → Upload from your computer**에서 zip 업로드(회사·학교 워크스페이스는 관리자가 업로드를 허용해야 한다). 대화창에서 `@`로 불러 쓴다.
 
-Claude Code 플러그인 `andrej-karpathy-skills@karpathy-skills`([forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills), MIT)의 스킬을 이 저장소 형식에 맞게 옮긴 것이다. 카파시 본인이 만들거나 보증한 것은 아니다. 바뀐 점은 [NOTICE.txt](skills/karpathy-guidelines/NOTICE.txt)에 있다. 플러그인판을 이미 설치했다면 같은 지침이 두 번 잡히니 하나만 남긴다(`/plugin uninstall andrej-karpathy-skills@karpathy-skills`).
+### B. 지침 파일에 넣기
+
+붙여 넣을 내용은 [assets/guidelines.md](skills/karpathy-guidelines/assets/guidelines.md)에 준비해 두었다. 앞뒤에 `<!-- karpathy-guidelines:start -->`, `<!-- karpathy-guidelines:end -->` 표시가 있어서 나중에 이 부분만 깔끔하게 지울 수 있다.
+
+어디에 넣느냐에 따라 적용 범위가 다르다.
+
+| | 모든 프로젝트에 | 한 프로젝트에만 |
+|---|---|---|
+| Claude Code | `~/.claude/CLAUDE.md` | 프로젝트 맨 위 폴더의 `CLAUDE.md` (또는 `.claude/CLAUDE.md`) |
+| OpenAI Codex | `~/.codex/AGENTS.md` | 저장소 맨 위 폴더의 `AGENTS.md` |
+
+아래 명령은 파일 **끝에 덧붙인다**(기존 내용은 그대로). 파일이 없으면 새로 만든다. 내려받은 저장소의 바깥 폴더에서 실행하고, `$dst`(또는 `DST`)만 위 표의 경로로 바꾼다.
+
+윈도우(PowerShell):
+
+```powershell
+$src = "ai-skills-hub\skills\karpathy-guidelines\assets\guidelines.md"
+$dst = "$env:USERPROFILE\.claude\CLAUDE.md"      # Codex는 "$env:USERPROFILE\.codex\AGENTS.md"
+New-Item -ItemType Directory -Force (Split-Path $dst) | Out-Null
+[IO.File]::AppendAllText($dst, "`n" + [IO.File]::ReadAllText((Resolve-Path $src)))
+```
+
+맥·리눅스:
+
+```bash
+DST=~/.claude/CLAUDE.md                            # Codex는 ~/.codex/AGENTS.md
+mkdir -p "$(dirname "$DST")"
+printf '\n' >> "$DST"
+cat ai-skills-hub/skills/karpathy-guidelines/assets/guidelines.md >> "$DST"
+```
+
+새 세션부터 적용된다. Claude Code는 `/memory`로, Codex는 `codex "Summarize the current instructions."`로 들어갔는지 확인할 수 있다.
+
+**Claude와 Codex를 한 프로젝트에서 같이 쓴다면**: 지침을 `AGENTS.md`에만 넣고, `CLAUDE.md`에는 `@AGENTS.md` 한 줄만 적는다. Claude Code가 그 파일을 불러와 읽으므로 내용을 두 군데서 관리하지 않아도 된다.
+
+**ChatGPT**: 파일을 읽지 않으므로 직접 붙여 넣는다. 코딩용 **프로젝트**를 만들어 프로젝트 지침(Instructions)에 `assets/guidelines.md`의 내용을 붙여 넣는다. 설정의 맞춤 지침(Custom instructions)에도 넣을 수 있지만 글자 수 제한이 있어 다 들어가지 않을 수 있고, 코딩과 무관한 대화에도 매번 적용된다.
+
+### 제거
+
+**A. 스킬로 설치했을 때**
+
+- Claude Code·Codex: 위 [제거](#제거)에서 `pdf-hanmarkup`을 `karpathy-guidelines`로 바꿔 실행한다.
+- Claude 앱: **설정 → 기능 → 스킬**에서 끄거나 삭제한다.
+- ChatGPT: **Skills** 목록에서 karpathy-guidelines의 `•••` 메뉴로 삭제한다.
+
+**B. 지침 파일에 넣었을 때** — 표시 사이의 부분만 지우고 나머지 내용은 남긴다. `$f`(또는 `F`)를 넣었던 파일 경로로 바꾼다.
+
+윈도우(PowerShell):
+
+```powershell
+$f = "$env:USERPROFILE\.claude\CLAUDE.md"         # Codex는 "$env:USERPROFILE\.codex\AGENTS.md"
+$t = [IO.File]::ReadAllText($f)
+$t = [regex]::Replace($t, '(?s)\r?\n?<!-- karpathy-guidelines:start -->.*?<!-- karpathy-guidelines:end -->\r?\n?', '')
+[IO.File]::WriteAllText($f, $t)
+```
+
+맥·리눅스:
+
+```bash
+F=~/.claude/CLAUDE.md                              # Codex는 ~/.codex/AGENTS.md
+perl -0pi -e 's/\n?<!-- karpathy-guidelines:start -->.*?<!-- karpathy-guidelines:end -->\n?//s' "$F"
+```
+
+메모장 등으로 열어 두 표시와 그 사이를 직접 지워도 된다. 파일에 다른 내용이 없었다면 파일째 지워도 된다. ChatGPT 프로젝트 지침에 붙여 넣었다면 그 부분을 지운다. `@AGENTS.md` 줄을 넣었다면 그 줄도 지운다.
+
+### 출처
+
+Claude Code 플러그인 `andrej-karpathy-skills@karpathy-skills`([forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills), MIT)의 스킬과 CLAUDE.md를 이 저장소 형식에 맞게 옮긴 것이다. 카파시 본인이 만들거나 보증한 것은 아니다. 바뀐 점은 [NOTICE.txt](skills/karpathy-guidelines/NOTICE.txt)에 있다. 플러그인판을 이미 설치했다면 같은 지침이 두 번 잡히니 하나만 남긴다(`/plugin uninstall andrej-karpathy-skills@karpathy-skills`).
