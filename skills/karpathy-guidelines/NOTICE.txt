@@ -1,0 +1,12 @@
+karpathy-guidelines
+
+Taken from the Claude Code plugin andrej-karpathy-skills@karpathy-skills
+https://github.com/forrestchang/andrej-karpathy-skills (MIT, see LICENSE.txt)
+Upstream commit: 2c606141936f1eeef17fa3043a72095b4765b9c2 (2026-04-20)
+Not affiliated with or endorsed by Andrej Karpathy.
+
+Changes from upstream:
+- Kept skills/karpathy-guidelines/SKILL.md as is, plus one closing line that
+  points to references/examples.md.
+- Added references/examples.md (upstream EXAMPLES.md).
+- Added agents/openai.yaml (OpenAI Codex metadata) and LICENSE.txt.

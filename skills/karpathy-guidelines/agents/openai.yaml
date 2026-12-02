@@ -1,0 +1,5 @@
+interface:
+  display_name: "Karpathy Guidelines"
+  short_description: "코드 작성·수정 때 가정 밝히기·단순하게·필요한 곳만 고치기·검증 기준 세우기"
+policy:
+  allow_implicit_invocation: true

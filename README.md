@@ -9,6 +9,7 @@ Claude Code와 OpenAI Codex에서 함께 쓰는 스킬 모음. 각 스킬은 `sk
 | [grill-me](skills/grill-me/SKILL.md) | 계획·설계를 다듬는 집요한 인터뷰 |
 | [pdf-hanmarkup](skills/pdf-hanmarkup/SKILL.md) | PDF에 문학 작품 분석 표시(밑줄·도형·묶음선·화살표·주석)와 표·흐름도·관계도 그리기 |
 | [playground](skills/playground/SKILL.md) | 조작 패널·실시간 미리보기·프롬프트 복사가 있는 HTML 플레이그라운드 만들기 |
+| [karpathy-guidelines](skills/karpathy-guidelines/SKILL.md) | 코드를 짜거나 고칠 때 흔한 실수를 막는 행동 지침(가정 밝히기·단순하게·필요한 곳만·검증 기준) |
 
 ## 설치
 
@@ -101,3 +102,35 @@ pip install pymupdf fonttools
 제거는 위 [제거](#제거)에서 `pdf-hanmarkup`을 `playground`로 바꿔 실행한다.
 
 앤트로픽 공식 플러그인 `playground@claude-plugins-official`(Apache-2.0)을 이 저장소 형식에 맞게 고친 것이다. 바뀐 점은 [NOTICE.txt](skills/playground/NOTICE.txt)에 있다. 공식 플러그인을 이미 설치했다면 같은 이름이 두 개가 되니 하나만 남긴다(`/plugin uninstall playground@claude-plugins-official`).
+
+## karpathy-guidelines 사용법
+
+준비물은 따로 없다. 안드레이 카파시가 지적한 LLM 코딩의 흔한 실수를 막는 지침 네 가지를 AI에게 지키게 한다.
+
+| 원칙 | 뜻 |
+|---|---|
+| 1. 코딩 전에 생각하기 | 가정을 밝히고, 해석이 여럿이면 고르지 말고 내보이고, 헷갈리면 멈추고 묻는다 |
+| 2. 단순함 먼저 | 요청한 것만, 가장 적은 코드로. 쓰지도 않을 추상화·설정·예외 처리를 넣지 않는다 |
+| 3. 필요한 곳만 고치기 | 요청과 관계없는 코드·주석·서식은 손대지 않는다. 자기가 만든 찌꺼기만 치운다 |
+| 4. 목표 중심 실행 | "고쳐 줘"를 "재현 테스트를 만들고 통과시키기"처럼 확인할 수 있는 목표로 바꿔 끝까지 검증한다 |
+
+코드를 쓰거나 고치거나 검토하는 일을 시키면 이름을 대지 않아도 저절로 쓴다. 꼭 쓰게 하려면 직접 부른다.
+
+| | 부르는 법 |
+|---|---|
+| Claude Code | `/karpathy-guidelines` 뒤에 할 일 |
+| OpenAI Codex | `$karpathy-guidelines` 뒤에 할 일 (또는 `/skills`에서 고르기) |
+
+```text
+/karpathy-guidelines 이 파이썬 스크립트에서 파일명이 중복될 때 덮어쓰는 버그만 고쳐 줘.
+```
+
+원칙별 전후 비교 예시는 [references/examples.md](skills/karpathy-guidelines/references/examples.md)에 있다.
+
+어떤 프로젝트에서 늘 지키게 하려면 `SKILL.md`의 본문(맨 위 `---` 사이 머리말 아래)을 그 프로젝트의 `CLAUDE.md`(Claude Code)나 `AGENTS.md`(Codex)에 붙여 넣는다. 이 경우 지울 때도 그 파일에서 해당 부분을 지운다.
+
+지침은 속도보다 신중함 쪽으로 기울어 있다. 아주 간단한 일에서는 질문이 늘 수 있다.
+
+제거는 위 [제거](#제거)에서 `pdf-hanmarkup`을 `karpathy-guidelines`로 바꿔 실행한다.
+
+Claude Code 플러그인 `andrej-karpathy-skills@karpathy-skills`([forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills), MIT)의 스킬을 이 저장소 형식에 맞게 옮긴 것이다. 카파시 본인이 만들거나 보증한 것은 아니다. 바뀐 점은 [NOTICE.txt](skills/karpathy-guidelines/NOTICE.txt)에 있다. 플러그인판을 이미 설치했다면 같은 지침이 두 번 잡히니 하나만 남긴다(`/plugin uninstall andrej-karpathy-skills@karpathy-skills`).
