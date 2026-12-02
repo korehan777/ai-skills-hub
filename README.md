@@ -16,49 +16,127 @@ Claude Code와 OpenAI Codex에서 함께 쓰는 스킬 모음. 각 스킬은 `sk
 
 ## 설치
 
-스킬 폴더를 통째로 사용자 스킬 폴더에 복사한다.
+### 권장: 동기화 스크립트 (기기마다 실행)
+
+맥, 윈도우 데스크톱, 노트북처럼 여러 기기를 쓸 때는 기기마다 아래 스크립트를 실행한다. 스크립트는 GitHub 최신본을 받은 뒤, hub의 스킬을 Claude Code(`~/.claude/skills`)와 Codex(`~/.agents/skills`)에 설치·갱신한다.
+
+- 바뀐 스킬만 다시 복사하고, hub에서 빠진 스킬은 지운다.
+- `ar_s`처럼 hub에 없는 스킬 폴더는 건드리지 않는다.
+
+**처음 한 번 (기기마다)**
+
+윈도우 데스크톱·노트북 (PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\GitHub" | Out-Null
+cd "$env:USERPROFILE\GitHub"
+git clone https://github.com/korehan777/ai-skills-hub.git
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\GitHub\ai-skills-hub\scripts\sync.ps1"
+```
+
+맥 (터미널):
+
+```bash
+mkdir -p ~/GitHub && cd ~/GitHub
+git clone https://github.com/korehan777/ai-skills-hub.git
+bash ~/GitHub/ai-skills-hub/scripts/sync.sh
+```
+
+**그 뒤로: hub에 스킬이 추가되거나 바뀌었을 때 (기기마다)**
+
+| | 명령 |
+|---|---|
+| 윈도우 | `powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\GitHub\ai-skills-hub\scripts\sync.ps1"` |
+| 맥 | `bash ~/GitHub/ai-skills-hub/scripts/sync.sh` |
+
+최신본 받기(`git pull`)까지 스크립트가 하므로 따로 하지 않아도 된다. Claude Code·Codex는 새 세션부터 반영한다.
+
+**기기마다 빼고 싶은 스킬: 제외 목록**
+
+처음 실행하면 기기마다 제외 목록 파일이 생긴다. 이 파일은 그 기기에만 있고 GitHub에 올라가지 않는다.
+
+| | 파일 | 여는 명령 |
+|---|---|---|
+| 윈도우 | `%USERPROFILE%\.ai-skills-hub\exclude.txt` | `notepad "$env:USERPROFILE\.ai-skills-hub\exclude.txt"` |
+| 맥 | `~/.ai-skills-hub/exclude.txt` | `open -e ~/.ai-skills-hub/exclude.txt` |
+
+그 기기에 깔지 않을 스킬 이름을 한 줄에 하나씩 적고 스크립트를 다시 실행한다.
+
+- 이미 깔린 스킬은 지워진다.
+- 목록에서 이름을 빼고 다시 실행하면 다시 깔린다.
+
+```text
+# 보기: Claude in Chrome을 쓰고, FFmpeg가 없는 기기
+agent-browser
+hyperframes
+hyperframes-cli
+```
+
+**옵션**
+
+| 윈도우 | 맥 | 하는 일 |
+|---|---|---|
+| `-DryRun` | `--dry-run` | 무엇을 할지 보여 주기만 하고 아무것도 바꾸지 않는다 |
+| `-NoPull` | `--no-pull` | GitHub에서 최신본을 받지 않고 지금 있는 것으로만 맞춘다 |
+| `-Target claude` / `codex` | `--target claude` / `codex` | 한쪽에만 설치한다 (기본은 둘 다) |
+| `-HomeDir <폴더>` | `--home <폴더>` | 시험용. 홈 폴더 대신 그 폴더 아래에서만 작업한다 |
+
+**알아 둘 점**
+
+- 이 기기의 저장소에 커밋하지 않은 변경이 있으면 경고만 하고 진행한다.
+- 다른 기기에서 올린 변경과 충돌해 `git pull`이 실패하면 멈춘다. 그 기기의 변경을 정리한 뒤 다시 실행한다.
+- Codex의 예전 스킬 위치 `~/.codex/skills`에 hub 스킬 복사본이 있으면 지운다. Codex가 두 위치를 다 읽어 목록에 두 번 뜨기 때문이다.
+- 스킬이 쓰는 프로그램(Node.js, FFmpeg, agent-browser, PyMuPDF 등)은 설치하지 않는다. 각 스킬 절의 준비물을 따로 설치한다.
+
+### 손으로 복사하기
+
+스크립트 없이 스킬 하나만 넣을 때는 스킬 폴더를 통째로 사용자 스킬 폴더에 복사한다.
 
 | | Claude Code | OpenAI Codex |
 |---|---|---|
-| 맥·리눅스 | `~/.claude/skills/<이름>/` | `~/.codex/skills/<이름>/` |
-| 윈도우 | `%USERPROFILE%\.claude\skills\<이름>\` | `%USERPROFILE%\.codex\skills\<이름>\` |
+| 맥·리눅스 | `~/.claude/skills/<이름>/` | `~/.agents/skills/<이름>/` |
+| 윈도우 | `%USERPROFILE%\.claude\skills\<이름>\` | `%USERPROFILE%\.agents\skills\<이름>\` |
 
 맥·리눅스:
 
 ```bash
 git clone https://github.com/korehan777/ai-skills-hub.git
+mkdir -p ~/.claude/skills ~/.agents/skills
 cp -R ai-skills-hub/skills/pdf-hanmarkup ~/.claude/skills/
-cp -R ai-skills-hub/skills/pdf-hanmarkup ~/.codex/skills/
+cp -R ai-skills-hub/skills/pdf-hanmarkup ~/.agents/skills/
 ```
 
 윈도우(PowerShell):
 
 ```powershell
 git clone https://github.com/korehan777/ai-skills-hub.git
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills", "$env:USERPROFILE\.agents\skills" | Out-Null
 Copy-Item -Recurse ai-skills-hub\skills\pdf-hanmarkup "$env:USERPROFILE\.claude\skills\"
-Copy-Item -Recurse ai-skills-hub\skills\pdf-hanmarkup "$env:USERPROFILE\.codex\skills\"
+Copy-Item -Recurse ai-skills-hub\skills\pdf-hanmarkup "$env:USERPROFILE\.agents\skills\"
 ```
 
 복사한 뒤 새 세션을 열면 스킬이 잡힌다.
 
-> Codex 최신판의 공식 개인 스킬 위치는 `~/.agents/skills`(윈도우 `%USERPROFILE%\.agents\skills`)이다. 위 표의 `~/.codex/skills`도 아직 읽지만 예전 위치라 앞으로 빠질 수 있다. 아래 find-skills·agent-browser·hyperframes 절은 새 위치로 적었다. 같은 스킬을 두 곳에 다 넣지는 않는다(Codex가 둘 다 목록에 띄운다).
+> Codex의 공식 개인 스킬 위치는 `~/.agents/skills`이다. 예전 위치 `~/.codex/skills`도 아직 읽지만 앞으로 빠질 수 있다. 같은 스킬을 두 곳에 다 넣지 않는다.
 
 ## 제거
 
-스킬은 폴더 하나이므로 그 폴더를 지우면 제거된다. 지운 뒤 새 세션을 열면 목록에서 사라진다(이미 열려 있는 세션에는 끝날 때까지 남아 보일 수 있다). 아래는 `pdf-hanmarkup`을 지우는 보기이고, 다른 스킬은 이름만 바꾸면 된다.
+**동기화 스크립트를 쓰는 기기**에서는 제외 목록(`exclude.txt`)에 스킬 이름을 적고 스크립트를 다시 실행한다. 손으로 폴더만 지우면 다음 동기화 때 다시 깔린다.
+
+**손으로 지울 때**: 스킬은 폴더 하나이므로 그 폴더를 지우면 제거된다. 지운 뒤 새 세션을 열면 목록에서 사라진다(이미 열려 있는 세션에는 끝날 때까지 남아 보일 수 있다). 아래는 `pdf-hanmarkup`을 지우는 보기이고, 다른 스킬은 이름만 바꾸면 된다.
 
 맥·리눅스:
 
 ```bash
 rm -rf ~/.claude/skills/pdf-hanmarkup
-rm -rf ~/.codex/skills/pdf-hanmarkup
+rm -rf ~/.agents/skills/pdf-hanmarkup
 ```
 
 윈도우(PowerShell):
 
 ```powershell
 Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\pdf-hanmarkup"
-Remove-Item -Recurse -Force "$env:USERPROFILE\.codex\skills\pdf-hanmarkup"
+Remove-Item -Recurse -Force "$env:USERPROFILE\.agents\skills\pdf-hanmarkup"
 ```
 
 이 저장소에서도 없애려면 내려받은 저장소 폴더 안에서 실행하고, 위 스킬 표에서 그 줄도 지운다. 커밋 기록에는 남으므로 나중에 되살릴 수 있다.
@@ -128,7 +206,7 @@ pip install pymupdf fonttools
 | 언제 적용되나 | 코드 작업일 때만 AI가 골라서 읽는다 | 세션마다 처음부터 늘 읽는다 |
 | 장점 | 평소 대화에 끼어들지 않는다. 토큰을 아낀다 | 빠뜨릴 일이 없다. 프로젝트에 넣으면 팀 전체가 같이 쓴다 |
 | Claude | `~/.claude/skills/` (Claude Code), 앱에 zip 업로드 | `CLAUDE.md` |
-| OpenAI | `~/.codex/skills/` (Codex), ChatGPT에 zip 업로드 | `AGENTS.md` (Codex), ChatGPT 프로젝트 지침 |
+| OpenAI | `~/.agents/skills/` (Codex), ChatGPT에 zip 업로드 | `AGENTS.md` (Codex), ChatGPT 프로젝트 지침 |
 
 **둘 다 하지는 않는다.** 같은 지침이 두 번 들어가 토큰만 쓴다. 잘 모르겠으면 A부터 쓰고, 지침을 자꾸 안 지킨다 싶으면 B로 바꾼다.
 
@@ -240,7 +318,7 @@ Claude Code 플러그인 `andrej-karpathy-skills@karpathy-skills`([forrestchang/
 
 Codex가 없다면 Codex 앱을 받거나, 터미널에서 `npm i -g @openai/codex`로 CLI를 설치한다(맥·윈도우 같음). Codex가 명령 실행이나 인터넷 접속 승인을 물으면 허용해야 진행된다.
 
-설치는 모두 이 저장소를 먼저 내려받는 데서 시작한다. 이미 받았다면 그 폴더에서 `git pull`로 최신본을 받는다.
+동기화 스크립트를 쓰는 기기라면 아래 각 절의 "설치"와 "제거"의 스킬 폴더 부분은 스크립트가 대신한다(제거는 제외 목록에 적고 다시 실행). 준비물(프로그램) 설치와 프로그램 제거만 직접 한다. 손으로 설치할 때는 이 저장소를 먼저 내려받는다. 이미 받았다면 그 폴더에서 `git pull`로 최신본을 받는다.
 
 ```bash
 git clone https://github.com/korehan777/ai-skills-hub.git
