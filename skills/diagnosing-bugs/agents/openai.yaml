@@ -1,0 +1,5 @@
+interface:
+  display_name: "Diagnosing Bugs"
+  short_description: "어려운 버그 진단(재현 장치 먼저 → 가설 → 고치기 → 정리)"
+policy:
+  allow_implicit_invocation: true

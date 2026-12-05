@@ -1,0 +1,5 @@
+interface:
+  display_name: "Handoff"
+  short_description: "지금 대화를 다음 세션·다른 기기용 인계 문서로 정리"
+policy:
+  allow_implicit_invocation: false

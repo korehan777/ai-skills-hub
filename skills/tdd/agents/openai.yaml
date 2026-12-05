@@ -1,0 +1,5 @@
+interface:
+  display_name: "TDD"
+  short_description: "테스트 먼저 쓰고 구현하기(빨강→초록, 한 번에 한 조각)"
+policy:
+  allow_implicit_invocation: true

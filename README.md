@@ -6,10 +6,15 @@ Claude Code와 OpenAI Codex에서 함께 쓰는 스킬 모음. 각 스킬은 `sk
 
 | 이름 | 하는 일 |
 |---|---|
-| [grill-me](skills/grill-me/SKILL.md) | 계획·설계를 다듬는 집요한 인터뷰 |
+| [grill-me](skills/grill-me/SKILL.md) | 계획·설계를 다듬는 집요한 인터뷰. 실제 질문은 짝 스킬 [grilling](skills/grilling/SKILL.md)이 하므로 함께 설치 |
 | [pdf-hanmarkup](skills/pdf-hanmarkup/SKILL.md) | PDF에 문학 작품 분석 표시(밑줄·도형·묶음선·화살표·주석)와 표·흐름도·관계도 그리기 |
 | [playground](skills/playground/SKILL.md) | 조작 패널·실시간 미리보기·프롬프트 복사가 있는 HTML 플레이그라운드 만들기 |
 | [karpathy-guidelines](skills/karpathy-guidelines/SKILL.md) | 코드를 짜거나 고칠 때 흔한 실수를 막는 행동 지침(가정 밝히기·단순하게·필요한 곳만·검증 기준) |
+| [diagnosing-bugs](skills/diagnosing-bugs/SKILL.md) | 어려운 버그 진단: 재현 장치부터 만들고, 가설·고치기·정리까지 |
+| [tdd](skills/tdd/SKILL.md) | 테스트를 먼저 쓰고 구현하기(한 번에 한 조각씩) |
+| [verification-before-completion](skills/verification-before-completion/SKILL.md) | 검사 명령을 실제로 돌려 보기 전엔 "다 됐다·고쳤다·통과"라고 말하지 못하게 막기 |
+| [prototype](skills/prototype/SKILL.md) | 본 작업 전에 로직·화면을 확인하는 버릴 시제품 만들기 |
+| [handoff](skills/handoff/SKILL.md) | 지금 대화를 다음 세션·다른 기기에서 이어 갈 인계 문서로 정리 |
 | [find-skills](skills/find-skills/SKILL.md) | 하고 싶은 일에 맞는 스킬을 찾아 주고 설치 명령까지 안내 |
 | [agent-browser](skills/agent-browser/SKILL.md) | AI가 브라우저를 직접 조작(페이지 열기·클릭·입력·스크린샷·자료 추출). 별도 프로그램 필요 |
 | [hyperframes-cli](skills/hyperframes-cli/SKILL.md) | HTML로 영상을 만드는 HyperFrames의 명령 실행(검사·미리보기·렌더). 짝 스킬 [hyperframes](skills/hyperframes/SKILL.md)와 함께 설치 |
@@ -306,6 +311,95 @@ perl -0pi -e 's/\n?<!-- karpathy-guidelines:start -->.*?<!-- karpathy-guidelines
 ### 출처
 
 Claude Code 플러그인 `andrej-karpathy-skills@karpathy-skills`([forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills), MIT)의 스킬과 CLAUDE.md를 이 저장소 형식에 맞게 옮긴 것이다. 카파시 본인이 만들거나 보증한 것은 아니다. 바뀐 점은 [NOTICE.txt](skills/karpathy-guidelines/NOTICE.txt)에 있다. 플러그인판을 이미 설치했다면 같은 지침이 두 번 잡히니 하나만 남긴다(`/plugin uninstall andrej-karpathy-skills@karpathy-skills`).
+
+## 코딩 스킬 사용법 (diagnosing-bugs·tdd·verification-before-completion·prototype·handoff)
+
+코드를 짤 때 AI가 흔히 빠지는 함정(추측으로 고치기, 검사 없이 "다 됐다" 하기, 계획 없이 크게 짜기, 세션이 끊기면 맥락 잃기)을 막는 다섯 스킬이다. 준비물은 따로 없다. 동기화 스크립트를 쓰는 기기라면 다음 실행 때 저절로 깔린다. 손으로 넣을 때는 위 [설치](#설치)에서 `pdf-hanmarkup`을 스킬 이름으로 바꿔 실행한다.
+
+| 스킬 | 언제 | 이름을 안 대도 쓰나 |
+|---|---|---|
+| diagnosing-bugs | 에러가 나거나, 결과가 이상하거나, 느려졌을 때 | 쓴다 ("디버그해 줘", "이거 고장 났어") |
+| tdd | 새 기능이나 버그 수정을 테스트부터 할 때 | 쓴다 ("TDD로", "테스트 먼저") |
+| verification-before-completion | AI가 완료·통과라고 말하기 직전, 커밋·PR 직전 | 쓴다 (늘 저절로) |
+| prototype | 본 작업 전에 로직이나 화면 모양을 먼저 확인할 때 | 쓴다 ("시제품", "먼저 모양만 보자") |
+| handoff | 세션을 마치거나 기기를 바꿀 때 | **안 쓴다. 직접 불러야 한다** |
+
+| | 부르는 법 |
+|---|---|
+| Claude Code | `/스킬이름 할 일` |
+| OpenAI Codex | `$스킬이름 할 일` (또는 `/skills`에서 고르기) |
+
+```text
+/diagnosing-bugs 카페 등급 점검 스크립트가 3월 집계에서만 첨부글 수를 0으로 센다. 원인 찾아 고쳐 줘.
+/tdd 파일명이 입력 규정에 맞는지 검사하는 함수를 테스트부터 만들어 줘.
+/prototype 세트 목록을 보여 주는 화면을 두세 가지 모양의 시제품으로 보여 줘.
+/handoff 내일 노트북에서 HWPX 빌더 정리를 이어 간다.
+```
+
+한 작업에서 함께 쓰면 이런 순서가 된다: grill-me(계획 다듬기) → prototype(미리 확인) → tdd(구현) → diagnosing-bugs(막힐 때) → verification-before-completion(끝내기 전 검사) → handoff(세션 마칠 때).
+
+### 스킬별로 알아 둘 점
+
+**diagnosing-bugs**
+- 버그를 그대로 재현해 실패를 보여 주는 명령(빨간불이 켜지는 명령)을 먼저 만든다. 그 전에는 원인을 짐작하지 않는다. 처음엔 느려 보여도 헛손질이 줄어든다.
+- 가설 3~5개를 순위를 매겨 보여 준다. 짚이는 게 있으면 말해 주면 되고, 답이 없으면 그대로 진행한다.
+- 디버그용 출력에는 `[DEBUG-a4f2]` 같은 표시를 달고, 끝나면 모두 지운 뒤 끝났다고 한다.
+- 사람이 직접 눌러 봐야 하는 버그에만 `scripts/hitl-loop.template.sh`(bash 스크립트)를 쓴다. 윈도우에서는 Git Bash가 있어야 한다(Claude Code는 이미 Git Bash를 쓴다).
+
+**tdd**
+- 테스트를 쓰기 전에 "어느 접점(밖에서 쓰는 함수·명령)을 테스트할지" 먼저 묻는다. 이 질문에 답해야 진행한다.
+- 테스트 하나 → 구현 하나씩 번갈아 간다. 테스트를 몰아서 먼저 다 쓰지 않는다.
+- 원본에는 같은 저자의 다른 스킬(codebase-design, code-review)을 가리키는 문장이 있지만, 이 저장소에는 넣지 않았다. 없어도 동작한다.
+
+**verification-before-completion**
+- 직접 부를 일은 거의 없다. AI가 "다 됐다", "고쳤다", "테스트 통과"라고 말하기 전에 검사 명령을 그 자리에서 다시 돌리고, 그 출력을 근거로만 보고하게 한다.
+- 눈으로 봐야 아는 결과(문서 모양, 화면 배치)는 이 스킬이 대신 확인하지 못한다. 그런 것은 AI가 "확인이 필요하다"고 따로 알려야 한다.
+
+**prototype**
+- 로직을 확인하는 질문이면 더블클릭으로 여는 HTML 파일 하나를, 화면 모양을 보는 질문이면 여러 변형을 바꿔 볼 수 있는 페이지를 만든다.
+- 버릴 코드라서 이름에 시제품이라고 표시하고, 테스트·예외 처리는 넣지 않는다.
+- 원본은 끝난 시제품을 별도 브랜치에 커밋하고 이슈에 기록하라고 한다. 이슈 트래커를 쓰지 않으면 "브랜치에만 남겨 줘" 또는 "지워 줘"라고 하면 된다.
+
+**handoff**
+- 인계 문서는 그 컴퓨터의 임시 폴더(맥 `$TMPDIR`, 윈도우 `%TEMP%`)에 저장된다. 프로젝트 폴더를 어지럽히지 않으려는 원본의 설계다.
+- 임시 폴더는 그 기기에서만 보인다. 다른 기기에서 이어 가려면 만든 뒤 "그 문서를 ○○ 폴더로 복사해 줘"라고 해서 기기 사이에 동기화되는 폴더(구글 드라이브, Obsidian 보관함 등)로 옮긴다.
+- 새 세션에서는 "인계 문서 `<경로>`를 읽고 이어 가자"라고 시작한다. 문서에는 다음 세션에서 쓸 스킬 추천도 들어 있다.
+- 비밀번호·API 키 같은 민감 정보는 문서에 넣지 않는다.
+
+### grill-me와 grilling
+
+grill-me는 "grilling 스킬을 불러라"는 한 줄짜리 입구이고, 실제 질문은 grilling이 한다. 둘을 함께 깔아야 한다. 동기화 스크립트는 둘 다 깐다. 제외 목록에 넣을 때도 둘 다 넣는다.
+
+- grill-me: 직접 부를 때만 쓴다 (`/grill-me 계획 내용`, Codex는 `$grill-me`).
+- grilling: "grill me", "이 계획 검증해 줘"처럼 말하면 저절로 쓴다. 질문은 한 차례에 번호를 매겨 몇 개씩, 각각 추천 답과 함께 나온다. "예"라고 답하면 추천 답을 받아들인 것이 된다.
+
+### 제거
+
+동기화 스크립트를 쓰는 기기는 제외 목록에 이름을 적고 다시 실행한다. 손으로 지울 때는 위 [제거](#제거)에서 `pdf-hanmarkup`을 스킬 이름으로 바꿔 실행한다. 다섯 개를 한꺼번에 지우려면:
+
+맥:
+
+```bash
+for s in diagnosing-bugs tdd verification-before-completion prototype handoff; do
+  rm -rf ~/.claude/skills/$s ~/.agents/skills/$s
+done
+```
+
+윈도우(PowerShell):
+
+```powershell
+foreach ($s in "diagnosing-bugs", "tdd", "verification-before-completion", "prototype", "handoff") {
+  Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\$s", "$env:USERPROFILE\.agents\skills\$s" -ErrorAction SilentlyContinue
+}
+```
+
+grill-me를 지울 때는 grilling도 함께 지운다(위 명령의 이름 자리에 `grill-me`, `grilling`). handoff로 만든 인계 문서는 임시 폴더에 남는데, 운영체제가 때가 되면 치운다.
+
+### 출처
+
+- diagnosing-bugs, tdd, prototype, handoff, grilling, grill-me: [mattpocock/skills](https://github.com/mattpocock/skills)(MIT). 스킬 본문은 그대로 두었고, Codex 설명만 한국어로 바꿨다. 바뀐 점은 각 폴더의 `NOTICE.txt`에 있다.
+- verification-before-completion: [obra/superpowers](https://github.com/obra/superpowers)의 같은 이름 스킬(MIT). superpowers 전체가 아니라 이 스킬 하나만 가져왔다. 바뀐 점은 [NOTICE.txt](skills/verification-before-completion/NOTICE.txt)에 있다.
+- 원본 플러그인(`npx skills add mattpocock/skills`, superpowers 플러그인)을 이미 설치했다면 같은 이름이 두 번 잡히니 하나만 남긴다.
 
 ## 컴퓨터에서 명령을 실행하는 스킬 공통 안내 (find-skills·agent-browser·hyperframes)
 

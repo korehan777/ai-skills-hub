@@ -1,0 +1,5 @@
+interface:
+  display_name: "Grilling"
+  short_description: "계획·결정을 한 차례씩 질문으로 다듬기(grill-me의 본체)"
+policy:
+  allow_implicit_invocation: true
