@@ -1,0 +1,10 @@
+grill-me
+From https://github.com/mattpocock/skills (skills/productivity/grill-me), Copyright (c) 2026 Matt Pocock,
+MIT License (LICENSE.txt).
+Upstream commit: 72188b29f453b07d5759c56e303e1542cb1cea92 (2026-12-04)
+
+Changes from upstream:
+- SKILL.md and agents/openai.yaml unchanged (identical to upstream at this
+  commit).
+- Added LICENSE.txt and this NOTICE.txt.
+- Needs the grilling skill (skills/grilling), which does the actual work.

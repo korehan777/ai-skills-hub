@@ -1,0 +1,5 @@
+interface:
+  display_name: "Prototype"
+  short_description: "로직·화면을 미리 확인하는 버릴 시제품 만들기"
+policy:
+  allow_implicit_invocation: true
