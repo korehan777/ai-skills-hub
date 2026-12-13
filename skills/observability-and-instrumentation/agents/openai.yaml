@@ -1,0 +1,5 @@
+interface:
+  display_name: "Observability and Instrumentation"
+  short_description: "운영 중 동작이 보이도록 기록·수치·경보를 심기(어디가 느린지 모를 때 먼저)"
+policy:
+  allow_implicit_invocation: false

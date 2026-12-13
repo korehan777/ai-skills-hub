@@ -23,6 +23,8 @@ Claude Code와 OpenAI Codex에서 함께 쓰는 스킬 모음. 각 스킬은 `sk
 | [code-simplifier](skills/code-simplifier/SKILL.md) | (직접 부를 때만) 최근 고친 코드를 동작은 그대로 두고 읽기 쉽게 다듬기(중첩 줄이기·뻔한 주석·쓸데없는 감싸기 함수 정리) |
 | [deslop](skills/deslop/SKILL.md) | (직접 부를 때만) AI가 남긴 군더더기(뻔한 주석·과잉 try/catch·억지 타입 변환)만 변경분에서 걷어내기 |
 | [code-simplification](skills/code-simplification/SKILL.md) | (직접 부를 때만) 코드가 왜 있는지 먼저 확인하고, 한 번에 하나씩 테스트로 확인하며 안전하게 단순화 |
+| [performance-optimization](skills/performance-optimization/SKILL.md) | (직접 부를 때만) 먼저 재고, 가장 느린 곳 하나만 고치고, 다시 재서 빨라졌을 때만 남기기. 서버의 DB 조회·캐시·연결 문제까지 |
+| [observability-and-instrumentation](skills/observability-and-instrumentation/SKILL.md) | (직접 부를 때만) 운영 중 동작이 보이도록 기록·수치·경보를 심기. 어디가 느린지·왜 멈췄는지 모를 때 먼저 |
 | **superpowers 묶음** (선택, 14개) | 계획→TDD→리뷰→마무리까지 개발 순서를 강제하는 스킬 묶음. 기본으로 꺼져 있다. [superpowers 묶음 사용법](#superpowers-묶음-사용법-선택) |
 
 ## 설치
@@ -824,6 +826,135 @@ done
 - code-simplifier: [getsentry/skills](https://github.com/getsentry/skills)의 `skills/code-simplifier`(Apache-2.0). 앤트로픽의 [code-simplifier 에이전트](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier)를 바탕으로 한 것이다. 본문은 그대로다. [NOTICE.txt](skills/code-simplifier/NOTICE.txt)
 - deslop: [getsentry/skills](https://github.com/getsentry/skills)에 있던 `deslop`(Apache-2.0). Sentry는 2026년 1월 이 스킬을 빼고 code-simplifier로 바꿨으므로, 빠지기 직전 판을 가져왔다. 원본은 더 이상 관리되지 않는다. 기준 브랜치 찾기(`gh` 없이도)와 main에서 바로 작업할 때의 범위를 고쳤다. [NOTICE.txt](skills/deslop/NOTICE.txt)
 - code-simplification: [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)의 `skills/code-simplification`(MIT). 본문은 그대로다. [NOTICE.txt](skills/code-simplification/NOTICE.txt)
+
+## 성능 스킬 사용법 (performance-optimization·observability-and-instrumentation)
+
+서버나 프로그램이 느릴 때 쓰는 두 스킬이다. 둘 다 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)(MIT)에 있는 것으로, `code-simplification`과 같은 저장소다. 원칙은 하나다. **재 보기 전에는 고치지 않는다.** "빨라졌다"는 AI의 말이 아니라 전후 숫자로 판단한다. 코드를 직접 읽지 못해도 결과를 판단할 수 있는 까닭이다.
+
+| 스킬 | 하는 일 | 언제 |
+|---|---|---|
+| observability-and-instrumentation | 운영 중인 서비스에 기록(로그)·수치(응답 시간, 오류 수 등)·경보를 심어 실제 동작이 보이게 한다. 비밀값·개인정보는 기록하지 않는다는 규칙이 들어 있다 | **어디가 느린지 아무도 모를 때**, 운영 중 문제가 생겼는데 남은 기록으로는 원인을 알 수 없을 때 |
+| performance-optimization | ① 측정 → ② 병목 찾기 → ③ 그곳만 고치기 → ④ 다시 재서 남길지 되돌릴지 → ⑤ 다시 느려지지 않게 검사 남기기. 서버 쪽은 N+1 조회(행마다 DB를 따로 부름), 색인을 타지 않는 조회, DB 연결 부족, 캐시 오용을 짚는다 | **느린 곳을 잴 수 있을 때**. 특정 기능·페이지가 느리다는 증상이 있을 때 |
+
+순서: 잴 수단이 없으면 `observability-and-instrumentation`으로 먼저 보이게 하고, 그다음 `performance-optimization`으로 고친다. 둘 다 **직접 부를 때만** 쓴다. 운영 서버에서 예상치 못한 성능 변경·기록 추가가 일어나지 않게 하려는 것이다.
+
+준비물은 따로 없다. 측정에 필요한 도구(파이썬이면 cProfile 같은 기본 도구)는 AI가 그때 고르거나 설치한다.
+
+### 설치
+
+동기화 스크립트를 쓰는 기기는 다음 실행 때 저절로 깔린다. 기본 스킬이라 따로 켤 필요가 없다.
+
+윈도우(PowerShell):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\GitHub\ai-skills-hub\scripts\sync.ps1"
+```
+
+맥(터미널):
+
+```bash
+bash ~/GitHub/ai-skills-hub/scripts/sync.sh
+```
+
+스크립트 없이 손으로 넣을 때는 저장소를 내려받은 폴더에서:
+
+윈도우(PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills", "$env:USERPROFILE\.agents\skills" | Out-Null
+foreach ($s in "performance-optimization", "observability-and-instrumentation") {
+  Copy-Item -Recurse "ai-skills-hub\skills\$s" "$env:USERPROFILE\.claude\skills\"   # Claude Code
+  Copy-Item -Recurse "ai-skills-hub\skills\$s" "$env:USERPROFILE\.agents\skills\"   # Codex
+}
+```
+
+맥(터미널):
+
+```bash
+mkdir -p ~/.claude/skills ~/.agents/skills
+for s in performance-optimization observability-and-instrumentation; do
+  cp -R ai-skills-hub/skills/$s ~/.claude/skills/    # Claude Code
+  cp -R ai-skills-hub/skills/$s ~/.agents/skills/    # Codex
+done
+```
+
+**서버에서 쓰려면** 서버에도 있어야 한다. 내 PC에 깔린 스킬은 서버로 따라가지 않는다.
+- 서버에 접속해 작업한다면, 서버 터미널에서 허브를 받아 `sync.sh`를 실행한다(맥과 같은 방법).
+- Codex 클라우드 작업이라면, 프로젝트 저장소 안 `.agents/skills/`(Codex)와 `.claude/skills/`(Claude Code)에 두 폴더를 복사해 커밋한다. 클라우드 작업 공간에는 내 사용자 폴더가 없어서 저장소 안에 있는 스킬만 보인다.
+
+새 세션부터 잡힌다. Claude Code는 `/`를 쳤을 때 나오는 목록에, Codex는 `/skills` 목록에 이름이 뜨면 된 것이다.
+
+### 쓰는 법
+
+| | 부르는 법 |
+|---|---|
+| Claude Code | `/performance-optimization`, `/observability-and-instrumentation` 뒤에 할 일 |
+| OpenAI Codex | `$performance-optimization`, `$observability-and-instrumentation` 뒤에 할 일 (또는 `/skills`에서 고르기) |
+
+"느려", "빠르게 해 줘"처럼 이름 없이 말하면 이 스킬들은 잡히지 않는다. 반드시 이름을 대고 부른다.
+
+**느린 곳이 정해져 있을 때**
+
+```text
+$performance-optimization
+
+[증상] [어떤 기능·페이지]가 느려. (예: 목록 페이지가 열리는 데 5초 넘게 걸림)
+[측정] 고치기 전에 지금 속도를 파이썬 도구(cProfile 등)로 재서 숫자로 보여 줘.
+  운영 서비스에 부하를 주지 말고, 테스트 데이터나 별도 환경에서 재.
+[범위] 측정으로 가장 오래 걸린다고 나온 곳 한 군데만 고쳐.
+[판단] 고친 뒤 같은 방법으로 다시 재서 전후 숫자를 표로 보여 줘.
+  빨라지지 않았으면 되돌려. 기존 테스트가 모두 통과해야 남겨.
+[보고] 무엇이 느렸는지, 왜 느렸는지, 무엇을 바꿨는지 코드를 모르는 사람도 알게 설명해.
+```
+
+**어디가 느린지 모를 때 (먼저 보이게 하기)**
+
+```text
+$observability-and-instrumentation
+
+이 서비스가 가끔 느려지는데 어디서 느린지 알 수 없어.
+1. 먼저 "정상"의 기준을 정해 줘(예: 주요 기능별 응답 시간, 오류 비율).
+2. 그 기준을 잴 수 있도록 가장 중요한 기능 몇 곳에만 응답 시간과 오류를 기록하게 해 줘.
+   비밀값, 비밀번호, 개인정보, 요청 본문 전체는 절대 기록하지 마.
+3. 기록이 어디에 쌓이는지, 내가 어떻게 보면 되는지 쉬운 말로 알려 줘.
+4. 기능은 바꾸지 마. 작업 브랜치에서 하고, 운영 서비스 재시작은 내가 직접 할게.
+```
+
+며칠 기록을 모은 뒤, 그 기록에서 가장 느린 곳을 `performance-optimization`에 넘긴다.
+
+### 알아 둘 점
+
+- **한 번에 하나만 바꾼다.** 여러 곳을 동시에 바꾸면 어느 것이 효과였는지 알 수 없다. 이 스킬도 "Step 2에서 찾은 한 곳만 고치라"고 한다.
+- **운영 서버에 부하 시험을 하지 않는다.** 측정은 테스트 환경이나 사용자가 적은 시간에 한다.
+- **빨라져도 동작이 같은지** 기존 테스트로 확인한다. 빨라졌지만 결과가 달라졌다면 되돌린다.
+- **되돌린 시도도 기록하게 한다.** 무엇이 효과가 없었는지 남아 있어야 같은 시도를 반복하지 않는다.
+- 캐시는 조심한다. 이 스킬은 "사용자마다 다른 내용을 캐시 열쇠에 빠뜨리면 남의 데이터가 보인다", "꼭 최신이어야 하는 값(잔액·권한 등)은 캐시하지 말라"고 경고한다. AI가 캐시를 넣자고 하면 이 두 가지를 확인했는지 묻는다.
+- 본문의 예시는 자바스크립트 위주다(`console.time`, Lighthouse 등). 원칙은 파이썬 서버에도 그대로 맞으니, 프롬프트에 "파이썬 도구로"라고 밝혀 준다.
+- 본문이 가리키는 `debugging-and-error-recovery`, `shipping-and-launch`, `security-and-hardening`은 이 저장소에 없다. "그 일은 그 스킬로" 하는 안내일 뿐이라 없어도 동작한다. 지금 일어난 고장의 원인 찾기는 이 저장소의 `diagnosing-bugs`가 맡는다.
+
+### 제거
+
+동기화 스크립트를 쓰는 기기는 제외 목록(`exclude.txt`)에 이름을 적고 스크립트를 다시 실행한다. 손으로 지울 때:
+
+윈도우(PowerShell):
+
+```powershell
+foreach ($s in "performance-optimization", "observability-and-instrumentation") {
+  Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\$s", "$env:USERPROFILE\.agents\skills\$s" -ErrorAction SilentlyContinue
+}
+```
+
+맥(터미널):
+
+```bash
+for s in performance-optimization observability-and-instrumentation; do
+  rm -rf ~/.claude/skills/$s ~/.agents/skills/$s
+done
+```
+
+### 출처
+
+[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)(MIT, 커밋 57d90c8, 2026-12-02)의 `skills/performance-optimization`, `skills/observability-and-instrumentation`. 본문과 `references/` 참고 파일은 그대로 두었고, 직접 부를 때만 쓰도록 설정 두 줄을 바꿨다(`SKILL.md`에 `disable-model-invocation: true`, `agents/openai.yaml`에 `allow_implicit_invocation: false`). [performance-optimization NOTICE.txt](skills/performance-optimization/NOTICE.txt), [observability-and-instrumentation NOTICE.txt](skills/observability-and-instrumentation/NOTICE.txt)
 
 ## superpowers 묶음 사용법 (선택)
 

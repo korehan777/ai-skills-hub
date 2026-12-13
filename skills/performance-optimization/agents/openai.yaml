@@ -1,0 +1,5 @@
+interface:
+  display_name: "Performance Optimization"
+  short_description: "먼저 재고, 병목 하나만 고치고, 다시 재서 빨라졌을 때만 남기기"
+policy:
+  allow_implicit_invocation: false
