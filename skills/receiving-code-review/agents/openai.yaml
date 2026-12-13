@@ -1,0 +1,5 @@
+interface:
+  display_name: "Receiving Code Review"
+  short_description: "리뷰 의견을 무조건 따르지 않고 기술적으로 검증한 뒤 반영"
+policy:
+  allow_implicit_invocation: true

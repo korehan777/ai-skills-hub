@@ -1,0 +1,5 @@
+interface:
+  display_name: "Using Git Worktrees"
+  short_description: "기능 작업을 git worktree로 분리된 작업 공간에서 하기"
+policy:
+  allow_implicit_invocation: true

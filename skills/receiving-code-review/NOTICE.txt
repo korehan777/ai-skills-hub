@@ -1,0 +1,13 @@
+receiving-code-review
+From https://github.com/obra/superpowers (skills/receiving-code-review),
+Copyright (c) 2025 Jesse Vincent, MIT License (LICENSE.txt).
+Upstream commit: 522986dabe61efd8bee711a6ffe30df679cf6195 (2026-12-11, superpowers v7.1.0)
+
+Changes from upstream:
+- Skill files unchanged.
+- Added agents/openai.yaml (OpenAI Codex metadata), LICENSE.txt and this
+  NOTICE.txt.
+- Part of the optional "superpowers" bundle in this repository (see
+  optional.txt). Installed as plain skills, without the superpowers plugin
+  and its SessionStart hook. References written as "superpowers:<name>"
+  mean the skill of that name in this repository.

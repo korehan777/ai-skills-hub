@@ -1,10 +1,12 @@
 verification-before-completion
 From https://github.com/obra/superpowers (skills/verification-before-completion),
 Copyright (c) 2025 Jesse Vincent, MIT License (LICENSE.txt).
-Upstream commit: 22f0b463e7a5e579904dd6211a520321035526f7 (2026-11-03)
+Upstream commit: 522986dabe61efd8bee711a6ffe30df679cf6195 (2026-12-11, superpowers v7.1.0);
+SKILL.md is identical to the 22f0b463 (2026-11-03) copy first added here.
 
 Changes from upstream:
 - SKILL.md unchanged.
 - Added agents/openai.yaml (OpenAI Codex metadata) and LICENSE.txt.
 - Taken on its own, without the rest of the superpowers plugin. The skill has
-  no references to other superpowers skills.
+  no references to other superpowers skills. Installed by default; the other
+  superpowers skills are in the optional "superpowers" bundle (optional.txt).

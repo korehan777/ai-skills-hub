@@ -1,0 +1,5 @@
+interface:
+  display_name: "Requesting Code Review"
+  short_description: "큰 작업을 마친 뒤 리뷰어 에이전트에게 검토 맡기기"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Finishing a Development Branch"
+  short_description: "작업 브랜치 마무리: 검사 후 병합·PR·보관·폐기 중 고르기"
+policy:
+  allow_implicit_invocation: true

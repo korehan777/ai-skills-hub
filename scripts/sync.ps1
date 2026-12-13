@@ -2,8 +2,9 @@
 ai-skills-hub 동기화 (윈도우)
   powershell -ExecutionPolicy Bypass -File scripts\sync.ps1 [-DryRun] [-NoPull] [-Target all|claude|codex] [-HomeDir <폴더>]
 GitHub 최신본을 받고, hub의 스킬을 Claude Code(%USERPROFILE%\.claude\skills)와
-Codex(%USERPROFILE%\.agents\skills)에 설치·갱신한다. 기기별 제외 목록:
-%USERPROFILE%\.ai-skills-hub\exclude.txt (한 줄에 스킬 이름 하나, # 뒤는 메모)
+Codex(%USERPROFILE%\.agents\skills)에 설치·갱신한다. 기기별 목록(한 줄에 이름 하나, # 뒤는 메모):
+  %USERPROFILE%\.ai-skills-hub\exclude.txt  이 기기에 깔지 않을 스킬
+  %USERPROFILE%\.ai-skills-hub\include.txt  이 기기에 켤 선택 묶음(optional.txt)이나 선택 스킬
 -HomeDir는 시험용: 홈 폴더 대신 이 폴더 아래에서만 작업한다.
 #>
 param(
@@ -16,6 +17,8 @@ $ErrorActionPreference = 'Continue'
 $Hub = Split-Path -Parent $PSScriptRoot
 $State = Join-Path $HomeDir '.ai-skills-hub'
 $ExcludeFile = Join-Path $State 'exclude.txt'
+$IncludeFile = Join-Path $State 'include.txt'
+$OptFile = Join-Path $Hub 'optional.txt'
 $Legacy = Join-Path $HomeDir '.codex\skills'
 $Utf8 = New-Object System.Text.UTF8Encoding $false
 $script:n = @{ new = 0; upd = 0; same = 0; del = 0 }
@@ -68,9 +71,36 @@ $exclude = @()
 if (Test-Path -LiteralPath $ExcludeFile) {
   $exclude = @([IO.File]::ReadAllLines($ExcludeFile, $Utf8) | ForEach-Object { ($_ -replace '#.*$', '').Trim() } | Where-Object { $_ })
 }
-$want = @($skills | Where-Object { $exclude -notcontains $_ })
+# 선택 스킬: optional.txt의 "<묶음> <스킬>" 줄. include.txt에 묶음이나 스킬 이름이 있어야 깐다.
+$optPairs = @()
+if (Test-Path -LiteralPath $OptFile) {
+  foreach ($line in [IO.File]::ReadAllLines($OptFile, $Utf8)) {
+    $f = @((($line -replace '#.*$', '').Trim()) -split '\s+' | Where-Object { $_ })
+    if ($f.Count -ge 2) { $optPairs += , @($f[0], $f[1]) }
+  }
+}
+$optional = @($optPairs | ForEach-Object { $_[1] })
+$bundles = @($optPairs | ForEach-Object { $_[0] } | Select-Object -Unique)
+if (-not (Test-Path -LiteralPath $IncludeFile) -and -not $DryRun -and $bundles.Count) {
+  New-Item -ItemType Directory -Force $State | Out-Null
+  $tpl = @(
+    '# 이 기기에 켤 선택 묶음이나 선택 스킬 이름을 한 줄에 하나씩 적는다. # 뒤는 메모.',
+    ('# 선택 묶음: ' + ($bundles -join ' ') + '   (자세한 목록은 hub의 optional.txt)'),
+    '# 보기: 아래 줄의 맨 앞 #을 지우면 superpowers 묶음 전체가 이 기기에 깔린다.',
+    '# superpowers'
+  )
+  [IO.File]::WriteAllLines($IncludeFile, [string[]]$tpl, $Utf8)
+}
+$include = @()
+if (Test-Path -LiteralPath $IncludeFile) {
+  $include = @([IO.File]::ReadAllLines($IncludeFile, $Utf8) | ForEach-Object { ($_ -replace '#.*$', '').Trim() } | Where-Object { $_ })
+}
+$on = @($optPairs | Where-Object { ($include -contains $_[0]) -or ($include -contains $_[1]) } | ForEach-Object { $_[1] })
+
+$want = @($skills | Where-Object { ($exclude -notcontains $_) -and (($optional -notcontains $_) -or ($on -contains $_)) })
 Write-Host ("[2/3] 설치할 스킬: " + $(if ($want.Count) { $want -join ' ' } else { '(없음)' }))
 if ($exclude.Count) { Write-Host ("      제외(이 기기): " + ($exclude -join ' ')) }
+if ($include.Count) { Write-Host ("      켠 선택(이 기기): " + ($include -join ' ')) } elseif ($bundles.Count) { Write-Host ("      선택 묶음(꺼짐): " + ($bundles -join ' ') + " — 켜려면 $IncludeFile 에 이름을 적는다") }
 
 # 3. 대상 폴더마다 설치·갱신·제거
 Write-Host "[3/3] 스킬 폴더 맞추기 (홈: $HomeDir)"

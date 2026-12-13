@@ -1,0 +1,5 @@
+interface:
+  display_name: "Brainstorming"
+  short_description: "만들기 전에 질문으로 의도를 다듬고 설계안을 승인받기"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Dispatching Parallel Agents"
+  short_description: "서로 독립된 일을 여러 하위 에이전트에 나눠 맡기기"
+policy:
+  allow_implicit_invocation: true

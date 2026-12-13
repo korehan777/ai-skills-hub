@@ -2,6 +2,8 @@
 
 Claude Code와 OpenAI Codex에서 함께 쓰는 스킬 모음. 각 스킬은 `skills/<이름>/` 폴더 하나이고, `SKILL.md`(공통)와 `agents/openai.yaml`(Codex용 표시 정보)을 담는다.
 
+대부분의 스킬은 모든 기기에 기본으로 깔린다. [optional.txt](optional.txt)에 적힌 **선택 묶음**(지금은 superpowers)은 기기마다 켜야 깔린다([선택 묶음 켜기](#선택-묶음-켜기-includetxt)).
+
 ## 스킬
 
 | 이름 | 하는 일 |
@@ -18,6 +20,10 @@ Claude Code와 OpenAI Codex에서 함께 쓰는 스킬 모음. 각 스킬은 `sk
 | [find-skills](skills/find-skills/SKILL.md) | 하고 싶은 일에 맞는 스킬을 찾아 주고 설치 명령까지 안내 |
 | [agent-browser](skills/agent-browser/SKILL.md) | AI가 브라우저를 직접 조작(페이지 열기·클릭·입력·스크린샷·자료 추출). 별도 프로그램 필요 |
 | [hyperframes-cli](skills/hyperframes-cli/SKILL.md) | HTML로 영상을 만드는 HyperFrames의 명령 실행(검사·미리보기·렌더). 짝 스킬 [hyperframes](skills/hyperframes/SKILL.md)와 함께 설치 |
+| [code-simplifier](skills/code-simplifier/SKILL.md) | 최근 고친 코드를 동작은 그대로 두고 읽기 쉽게 다듬기(중첩 줄이기·뻔한 주석·쓸데없는 감싸기 함수 정리) |
+| [deslop](skills/deslop/SKILL.md) | AI가 남긴 군더더기(뻔한 주석·과잉 try/catch·억지 타입 변환)만 변경분에서 걷어내기 |
+| [code-simplification](skills/code-simplification/SKILL.md) | 코드가 왜 있는지 먼저 확인하고, 한 번에 하나씩 테스트로 확인하며 안전하게 단순화 |
+| **superpowers 묶음** (선택, 14개) | 계획→TDD→리뷰→마무리까지 개발 순서를 강제하는 스킬 묶음. 기본으로 꺼져 있다. [superpowers 묶음 사용법](#superpowers-묶음-사용법-선택) |
 
 ## 설치
 
@@ -27,6 +33,7 @@ Claude Code와 OpenAI Codex에서 함께 쓰는 스킬 모음. 각 스킬은 `sk
 
 - 바뀐 스킬만 다시 복사하고, hub에서 빠진 스킬은 지운다.
 - `ar_s`처럼 hub에 없는 스킬 폴더는 건드리지 않는다.
+- 선택 묶음(`optional.txt`, 지금은 superpowers)은 그 기기의 `include.txt`에 적었을 때만 깐다.
 
 **처음 한 번 (기기마다)**
 
@@ -75,6 +82,25 @@ bash ~/GitHub/ai-skills-hub/scripts/sync.sh
 agent-browser
 hyperframes
 hyperframes-cli
+```
+
+#### 선택 묶음 켜기: include.txt
+
+[optional.txt](optional.txt)에 적힌 스킬은 기본으로 깔리지 않는다. 쓰고 싶은 기기에서만 켠다. 스크립트를 실행하면 기기마다 켜기 목록 파일이 생긴다(제외 목록처럼 그 기기에만 있다).
+
+| | 파일 | 여는 명령 |
+|---|---|---|
+| 윈도우 | `%USERPROFILE%\.ai-skills-hub\include.txt` | `notepad "$env:USERPROFILE\.ai-skills-hub\include.txt"` |
+| 맥 | `~/.ai-skills-hub/include.txt` | `open -e ~/.ai-skills-hub/include.txt` |
+
+묶음 이름(`superpowers`)을 적으면 묶음 전체가, 스킬 이름(`writing-plans`)을 적으면 그 스킬만 깔린다. 적은 뒤 스크립트를 다시 실행한다. 줄을 지우거나 앞에 `#`을 붙이고 다시 실행하면 그 기기에서 지워진다. 묶음을 켜고 그중 몇 개만 빼려면 빼고 싶은 이름을 제외 목록(`exclude.txt`)에 적는다(제외가 이긴다).
+
+```text
+# 보기: superpowers 전체를 켜되, 이미 tdd를 쓰니 test-driven-development는 뺀다
+# include.txt
+superpowers
+# exclude.txt
+test-driven-development
 ```
 
 **옵션**
@@ -674,3 +700,279 @@ foreach ($s in "hyperframes", "hyperframes-cli") {
 - FFmpeg·Node.js는 다른 데서도 쓸 수 있어 남겨 둔다. 지우려면 맥은 `brew uninstall ffmpeg`, 윈도우는 `winget uninstall Gyan.FFmpeg`.
 
 출처: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)의 `skills/hyperframes-cli`와 `skills/hyperframes`(Apache-2.0, 글꼴은 각자의 OFL). 바뀐 점은 [hyperframes-cli/NOTICE.txt](skills/hyperframes-cli/NOTICE.txt), [hyperframes/NOTICE.txt](skills/hyperframes/NOTICE.txt).
+
+## 코드 정리 스킬 사용법 (code-simplifier·deslop·code-simplification)
+
+AI가 코드를 고친 뒤 남기는 군더더기(뻔한 주석, 쓸데없는 try/catch·null 검사, 억지 타입 변환, 한 번만 쓰는 감싸기 함수, 깊은 if 중첩)를 걷어내고 읽기 쉽게 다듬는 세 스킬이다. 셋 다 **동작은 바꾸지 않는 것**이 원칙이다. 준비물은 따로 없다(git은 있어야 한다).
+
+| 스킬 | 하는 일 | 범위 | 언제 |
+|---|---|---|---|
+| code-simplifier | 중첩을 일찍 빠져나가기(early return)로 펴고, 이름을 다듬고, 쓸데없는 추상화·뻔한 주석을 지운다 | 이번 세션에서 고친 코드 | 기능을 다 만든 직후, 모양을 한 번 다듬을 때 |
+| deslop | 군더더기만 콕 집어 지운다: 사람이 안 쓸 주석, 그 자리에 어울리지 않는 방어 코드, `any`로 억지 변환, 파이썬 함수 안 import | git 변경분 | 커밋·PR 직전에 AI 흔적만 걷어낼 때 |
+| code-simplification | 지우기 전에 "왜 있는지"를 git 기록·호출부로 먼저 확인하고, 한 번에 하나씩 고치며 그때마다 테스트를 돌린다 | 지정한 코드(기본은 최근 고친 곳) | 얽힌 기존 코드를 안전하게 정리할 때 |
+
+### 설치
+
+동기화 스크립트를 쓰는 기기는 다음 실행 때 저절로 깔린다. 기본 스킬이라 따로 켤 필요가 없다.
+
+윈도우(PowerShell):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\GitHub\ai-skills-hub\scripts\sync.ps1"
+```
+
+맥(터미널):
+
+```bash
+bash ~/GitHub/ai-skills-hub/scripts/sync.sh
+```
+
+스크립트 없이 손으로 넣을 때는 저장소를 내려받은 폴더(`git clone https://github.com/korehan777/ai-skills-hub.git`을 실행한 곳)에서:
+
+윈도우(PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills", "$env:USERPROFILE\.agents\skills" | Out-Null
+foreach ($s in "code-simplifier", "deslop", "code-simplification") {
+  Copy-Item -Recurse "ai-skills-hub\skills\$s" "$env:USERPROFILE\.claude\skills\"   # Claude Code
+  Copy-Item -Recurse "ai-skills-hub\skills\$s" "$env:USERPROFILE\.agents\skills\"   # Codex
+}
+```
+
+맥(터미널):
+
+```bash
+mkdir -p ~/.claude/skills ~/.agents/skills
+for s in code-simplifier deslop code-simplification; do
+  cp -R ai-skills-hub/skills/$s ~/.claude/skills/    # Claude Code
+  cp -R ai-skills-hub/skills/$s ~/.agents/skills/    # Codex
+done
+```
+
+새 세션부터 잡힌다. Claude Code는 `/`를 쳤을 때 나오는 목록에, Codex는 `/skills` 목록에 이름이 뜨면 된 것이다.
+
+### 쓰는 법
+
+코드를 고칠 폴더(저장소)에서 Claude Code나 Codex를 열고 부른다.
+
+| | 부르는 법 |
+|---|---|
+| Claude Code | `/code-simplifier`, `/deslop`, `/code-simplification` 뒤에 할 일 |
+| OpenAI Codex | `$code-simplifier`, `$deslop`, `$code-simplification` 뒤에 할 일 (또는 `/skills`에서 고르기) |
+
+"코드 정리해 줘", "AI 찌꺼기 걷어내 줘", "이 함수 단순하게"처럼 말하면 이름을 대지 않아도 쓴다. 셋이 겹치므로 어느 것을 쓸지 정해 두고 싶으면 이름을 대고 부른다.
+
+```text
+/code-simplifier 방금 만든 HWPX 빌더 함수들 읽기 쉽게 다듬어 줘. 동작은 바꾸지 말고.
+/deslop 커밋하기 전에 이번에 고친 파일에서 AI가 남긴 군더더기만 걷어내 줘.
+/code-simplification scripts/rename.py의 파일명 검사 부분이 너무 얽혀 있어. 테스트 돌려 가며 하나씩 단순하게 바꿔 줘.
+```
+
+권하는 순서: 기능 구현 → `code-simplifier`(모양 다듬기) → `deslop`(커밋 직전 찌꺼기 청소) → `verification-before-completion`(검사 실행 후 완료 보고). 오래된 코드를 손볼 때는 `code-simplification`.
+
+### 스킬별로 알아 둘 점
+
+**code-simplifier**
+- 원본은 앤트로픽이 Claude Code 팀에서 쓰던 정리 에이전트이고, Sentry가 이것을 Codex에서도 쓰는 스킬 형식으로 옮겼다.
+- 본문의 "프로젝트 규칙" 항목(ES 모듈, `function` 키워드, React 규칙 등)은 앤트로픽 자기 프로젝트의 예시다. 실제로는 그 프로젝트의 `CLAUDE.md`·`AGENTS.md`가 우선한다. 파이썬 프로젝트라면 그 파일에 파이썬 규칙을 적어 두면 그대로 따른다.
+- 기본으로 "이번 세션에서 고친 코드"만 건드린다. 더 넓게 하려면 파일이나 폴더를 대 준다.
+
+**deslop**
+- 기준 브랜치(main 또는 master)와 지금 브랜치의 차이에서 찾는다. GitHub CLI(`gh`)가 있으면 그것으로 기준 브랜치를 알아내고, 없으면 git만으로 찾는다. 윈도우에 `gh`를 따로 깔지 않아도 된다.
+- main에 바로 커밋하며 작업한다면 브랜치 차이가 없으므로, 아직 커밋하지 않은 변경(`git diff HEAD`)을 대상으로 한다. 그래서 **커밋하기 전에** 부르는 것이 가장 잘 맞는다. 이미 커밋했다면 "최근 커밋 3개를 대상으로"처럼 범위를 말해 준다.
+- 끝나면 무엇을 지웠는지 1~3문장으로만 보고한다.
+
+**code-simplification**
+- 테스트가 있는 프로젝트에서 힘을 낸다. 테스트가 없으면 고치기 전에 "테스트부터 만들지" 묻거나 손으로 확인할 방법을 정한다.
+- 정리만 하고 기능 추가는 섞지 않는다(정리 커밋과 기능 커밋을 나눈다).
+- 줄 수를 줄이는 것이 목표가 아니다. "처음 보는 사람이 더 빨리 이해하는가"가 기준이라, 오히려 줄이 늘 때도 있다.
+
+### 제거
+
+동기화 스크립트를 쓰는 기기는 제외 목록(`exclude.txt`)에 이름을 적고 스크립트를 다시 실행한다. 손으로 지울 때:
+
+윈도우(PowerShell):
+
+```powershell
+foreach ($s in "code-simplifier", "deslop", "code-simplification") {
+  Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\$s", "$env:USERPROFILE\.agents\skills\$s" -ErrorAction SilentlyContinue
+}
+```
+
+맥(터미널):
+
+```bash
+for s in code-simplifier deslop code-simplification; do
+  rm -rf ~/.claude/skills/$s ~/.agents/skills/$s
+done
+```
+
+앤트로픽 공식 플러그인 `code-simplifier@claude-plugins-official`을 따로 설치했다면 같은 이름이 두 번 잡히니 하나만 남긴다(`/plugin uninstall code-simplifier@claude-plugins-official`).
+
+### 출처
+
+- code-simplifier: [getsentry/skills](https://github.com/getsentry/skills)의 `skills/code-simplifier`(Apache-2.0). 앤트로픽의 [code-simplifier 에이전트](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier)를 바탕으로 한 것이다. 본문은 그대로다. [NOTICE.txt](skills/code-simplifier/NOTICE.txt)
+- deslop: [getsentry/skills](https://github.com/getsentry/skills)에 있던 `deslop`(Apache-2.0). Sentry는 2026년 1월 이 스킬을 빼고 code-simplifier로 바꿨으므로, 빠지기 직전 판을 가져왔다. 원본은 더 이상 관리되지 않는다. 기준 브랜치 찾기(`gh` 없이도)와 main에서 바로 작업할 때의 범위를 고쳤다. [NOTICE.txt](skills/deslop/NOTICE.txt)
+- code-simplification: [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)의 `skills/code-simplification`(MIT). 본문은 그대로다. [NOTICE.txt](skills/code-simplification/NOTICE.txt)
+
+## superpowers 묶음 사용법 (선택)
+
+[obra/superpowers](https://github.com/obra/superpowers)(Jesse Vincent, MIT)는 AI 코딩의 순서를 강제하는 스킬 묶음이다. 바로 코드를 짜지 않고 **질문으로 설계 다듬기 → 승인 → 작은 단계로 계획 → 테스트 먼저 구현(RED-GREEN-REFACTOR) → 리뷰 → 검사 후 마무리**를 거치게 한다. 이 저장소에는 superpowers v7.1.0의 15개 스킬이 모두 들어 있다.
+
+- `verification-before-completion`은 기본 스킬이라 모든 기기에 이미 깔려 있다.
+- 나머지 14개는 **선택 묶음**이다. 기본으로 꺼져 있고, 켠 기기에만 깔린다.
+
+선택 묶음으로 둔 까닭: `using-superpowers`는 "대화를 시작할 때마다", `brainstorming`은 "무엇이든 새로 만들기 전에(소프트웨어 밖의 일도)" 먼저 끼어들도록 쓰여 있다. 모든 기기에 깔면 국어 교재·HWPX 작업처럼 코딩과 무관한 세션에서도 설계 질문부터 시작하게 된다. 코딩 프로젝트를 주로 하는 기기에서만 켜는 편이 낫다.
+
+### 들어 있는 스킬
+
+| 스킬 | 하는 일 |
+|---|---|
+| using-superpowers | 대화 시작 때 읽혀서 "조금이라도 맞는 스킬이 있으면 반드시 먼저 부르라"는 규칙을 세운다. 묶음 전체를 움직이는 입구 |
+| brainstorming | 만들기 전에 질문으로 의도를 다듬고 설계를 보여 준다. **설계를 승인받기 전에는 코드를 쓰지 않는다.** 설계 문서는 `docs/superpowers/specs/`에 저장 |
+| writing-plans | 승인된 설계를 따로 테스트·검토할 수 있는 작업들로 나누고, 작업마다 "테스트 쓰기→실패 확인→구현→통과 확인→커밋"처럼 확인 가능한 단계로 적은 구현 계획을 쓴다(`docs/superpowers/plans/`) |
+| subagent-driven-development | 계획의 작업마다 하위 에이전트에게 구현을 맡기고, 작업마다 검토한다 |
+| executing-plans | 하위 에이전트 없이 이 세션에서 직접 계획을 실행한다 |
+| dispatching-parallel-agents | 서로 독립된 일을 여러 하위 에이전트에 동시에 맡긴다 |
+| test-driven-development | 실패하는 테스트를 먼저 보고 나서 최소 구현, 그다음 정리(REFACTOR). "실패하는 테스트 없이 제품 코드 없음" |
+| systematic-debugging | 고치기 전에 근본 원인부터 찾는 4단계 디버깅 |
+| requesting-code-review | 큰 작업을 마친 뒤 리뷰어 에이전트에게 검토를 맡긴다 |
+| receiving-code-review | 리뷰 의견을 무조건 따르지 않고 기술적으로 확인한 뒤 반영한다 |
+| using-git-worktrees | 기능 작업을 git worktree로 분리된 작업 폴더에서 한다 |
+| finishing-a-development-branch | 테스트를 확인한 뒤 병합·PR·보관·폐기 중 하나를 고르게 하고 정리한다 |
+| writing-skills | 새 스킬을 만들고 고치고, 실제로 동작하는지 시험한다 |
+| diagnosing-superpowers | superpowers 세션이 꼬였을 때(헛수고, 계획 무시, 비용 과다) 기록을 보고 원인을 진단한다 |
+| verification-before-completion | (기본 스킬) 검사 명령을 실제로 돌려 보기 전엔 "다 됐다"고 말하지 않는다 |
+
+### 켜기 (설치)
+
+**동기화 스크립트를 쓰는 기기(권장)**: 그 기기의 켜기 목록에 `superpowers` 한 줄을 넣고 스크립트를 실행한다. 켜기 목록 파일은 스크립트를 한 번 실행하면 생기고, 아래 명령은 파일이 없어도 만들어 준다.
+
+윈도우(PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.ai-skills-hub" | Out-Null
+Add-Content -Encoding utf8 "$env:USERPROFILE\.ai-skills-hub\include.txt" "superpowers"
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\GitHub\ai-skills-hub\scripts\sync.ps1"
+```
+
+맥(터미널):
+
+```bash
+mkdir -p ~/.ai-skills-hub
+echo superpowers >> ~/.ai-skills-hub/include.txt
+bash ~/GitHub/ai-skills-hub/scripts/sync.sh
+```
+
+메모장(`notepad`)이나 텍스트편집기(`open -e`)로 `include.txt`를 열어 `# superpowers` 줄의 `#`을 지워도 된다. 출력에 `켠 선택(이 기기): superpowers`와 `설치  brainstorming` 같은 줄이 보이면 된 것이다.
+
+**손으로 넣을 때**: 저장소를 내려받은 폴더에서 `optional.txt`에 적힌 14개와 기본 스킬 `verification-before-completion`을 함께 복사한다. 스킬끼리 서로 부르므로 일부만 넣으면 중간에 끊긴다.
+
+윈도우(PowerShell):
+
+```powershell
+$names = @(Get-Content ai-skills-hub\optional.txt | Where-Object { $_ -match '^superpowers\s' } | ForEach-Object { ($_ -split '\s+')[1] }) + "verification-before-completion"
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills", "$env:USERPROFILE\.agents\skills" | Out-Null
+foreach ($s in $names) {
+  Copy-Item -Recurse -Force "ai-skills-hub\skills\$s" "$env:USERPROFILE\.claude\skills\"   # Claude Code
+  Copy-Item -Recurse -Force "ai-skills-hub\skills\$s" "$env:USERPROFILE\.agents\skills\"   # Codex
+}
+```
+
+맥(터미널):
+
+```bash
+names="$(awk '$1=="superpowers"{print $2}' ai-skills-hub/optional.txt) verification-before-completion"
+mkdir -p ~/.claude/skills ~/.agents/skills
+for s in $names; do
+  cp -R ai-skills-hub/skills/$s ~/.claude/skills/    # Claude Code
+  cp -R ai-skills-hub/skills/$s ~/.agents/skills/    # Codex
+done
+```
+
+새 세션부터 적용된다.
+
+### 이 저장소판과 공식 플러그인 중 하나만
+
+superpowers는 원래 플러그인으로도 나온다. **둘 중 하나만** 쓴다. 둘 다 깔면 같은 스킬이 두 번 잡힌다.
+
+| | 이 저장소의 선택 묶음 | 공식 플러그인 |
+|---|---|---|
+| 설치 | 위 켜기 | Claude Code: `/plugin install superpowers@claude-plugins-official`<br>Codex: `/plugins`에서 `superpowers` 검색 → Install Plugin (Codex 앱은 왼쪽 Plugins) |
+| 갱신 | 이 저장소에 새 판을 들여와야 바뀐다. 세 기기가 늘 같은 판 | 플러그인이 알아서 최신판을 받는다 |
+| 시작 훅 | 없다. `using-superpowers`는 설명문을 보고 AI가 대화 시작 때 읽는다 | Claude Code는 세션 시작 때 `using-superpowers`를 반드시 넣어 준다(Codex 플러그인은 훅이 없어 이 저장소판과 같다) |
+| 기기마다 끄고 켜기 | `include.txt`·`exclude.txt`로 | 기기마다 플러그인을 설치·제거 |
+
+Claude Code에서 묶음이 덜 지켜진다 싶으면(설계 질문 없이 바로 코드를 짠다 등) 그 기기에서만 이 저장소판을 끄고 공식 플러그인을 쓴다.
+
+### 쓰는 법
+
+켜 두면 거의 저절로 돈다. 코딩 프로젝트 폴더에서 Claude Code나 Codex를 열고 만들 것을 말하면 된다.
+
+```text
+카페 등급 점검 결과를 월별로 비교하는 기능을 만들고 싶어.
+```
+
+1. **brainstorming**이 먼저 질문한다(한 번에 하나씩). 답하다 보면 설계 요약이 나오고, "좋다"고 해야 다음으로 간다.
+2. **writing-plans**가 작업 단위로 나눈 계획 문서를 만든다. 읽어 보고 승인한다.
+3. **subagent-driven-development**(Claude Code·Codex처럼 하위 에이전트가 되는 곳) 또는 **executing-plans**로 작업마다 **test-driven-development**를 지키며 구현한다.
+4. 작업마다 리뷰가 돌고, 끝나면 **verification-before-completion**으로 검사한 뒤 **finishing-a-development-branch**가 병합·PR 여부를 묻는다.
+
+직접 부를 수도 있다.
+
+| | 부르는 법 |
+|---|---|
+| Claude Code | `/brainstorming 만들 것`, `/systematic-debugging 증상` 등 |
+| OpenAI Codex | `$brainstorming 만들 것`, `$systematic-debugging 증상` 등 (또는 `/skills`에서 고르기) |
+
+알아 둘 점:
+
+- **절차를 건너뛰고 싶을 때는 말로 한다.** "질문 없이 바로 고쳐 줘", "계획 문서는 만들지 마"라고 하면 따른다. 사용자의 지시와 `CLAUDE.md`·`AGENTS.md`가 스킬보다 우선한다.
+- 작은 일에는 무겁다. 한 줄 고치기에도 설계 질문이 붙을 수 있다. 그런 프로젝트가 많은 기기라면 켜지 않는다.
+- 이미 있는 비슷한 스킬과 겹친다: `test-driven-development` ↔ `tdd`, `systematic-debugging` ↔ `diagnosing-bugs`. 둘 다 깔려 있으면 AI가 아무거나 고를 수 있다. 하나로 정하려면 안 쓸 쪽을 그 기기의 `exclude.txt`에 적는다(보기는 위 [선택 묶음 켜기](#선택-묶음-켜기-includetxt)).
+- 스킬 안에 `superpowers:writing-plans`처럼 적힌 이름은 플러그인식 표기다. 이 저장소에서는 같은 이름의 스킬(`writing-plans`)을 가리킨다.
+- 설계·계획 문서는 프로젝트 안의 `docs/superpowers/`에 쌓인다. 저장소에 남기기 싫으면 `.gitignore`에 넣거나 "문서는 커밋하지 마"라고 한다.
+- `using-git-worktrees`·`finishing-a-development-branch`는 git 작업 폴더를 따로 만들고 병합까지 다룬다. 노트북과 데스크톱을 오가며 같은 저장소를 쓴다면, 기기를 바꾸기 전에 그 작업 폴더의 변경을 커밋·푸시했는지 확인한다.
+
+### 끄기 (제거)
+
+**동기화 스크립트를 쓰는 기기**: 켜기 목록에서 `superpowers` 줄을 지우거나 앞에 `#`을 붙이고 스크립트를 다시 실행한다. 14개가 그 기기의 두 스킬 폴더에서 지워진다(`verification-before-completion`은 기본 스킬이라 남는다).
+
+윈도우(PowerShell):
+
+```powershell
+notepad "$env:USERPROFILE\.ai-skills-hub\include.txt"     # superpowers 줄을 지우고 저장
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\GitHub\ai-skills-hub\scripts\sync.ps1"
+```
+
+맥(터미널):
+
+```bash
+sed -i '' 's/^superpowers$/# superpowers/' ~/.ai-skills-hub/include.txt
+bash ~/GitHub/ai-skills-hub/scripts/sync.sh
+```
+
+**손으로 넣었을 때**: 저장소를 내려받은 폴더에서
+
+윈도우(PowerShell):
+
+```powershell
+$names = @(Get-Content ai-skills-hub\optional.txt | Where-Object { $_ -match '^superpowers\s' } | ForEach-Object { ($_ -split '\s+')[1] })
+foreach ($s in $names) {
+  Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\$s", "$env:USERPROFILE\.agents\skills\$s" -ErrorAction SilentlyContinue
+}
+```
+
+맥(터미널):
+
+```bash
+for s in $(awk '$1=="superpowers"{print $2}' ai-skills-hub/optional.txt); do
+  rm -rf ~/.claude/skills/$s ~/.agents/skills/$s
+done
+```
+
+프로젝트에 생긴 `docs/superpowers/` 문서는 내 작업물이라 지우지 않는다. 필요 없으면 직접 지운다.
+
+### 출처
+
+[obra/superpowers](https://github.com/obra/superpowers) v7.1.0(커밋 522986d, 2026-12-11)의 `skills/` 15개(MIT). 스킬 파일은 그대로 두었고, 각 폴더에 Codex용 `agents/openai.yaml`(한국어 설명), `LICENSE.txt`, `NOTICE.txt`를 더했다. 플러그인의 시작 훅(hooks)과 다른 프로그램용 설정은 넣지 않았다. 새 판이 나오면 "superpowers를 최신판으로 갱신해 줘"라고 하면 된다.

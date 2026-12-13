@@ -1,0 +1,5 @@
+interface:
+  display_name: "Test-Driven Development"
+  short_description: "실패하는 테스트 먼저, 그다음 최소 구현, 그다음 정리(RED-GREEN-REFACTOR)"
+policy:
+  allow_implicit_invocation: true

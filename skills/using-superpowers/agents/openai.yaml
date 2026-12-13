@@ -1,0 +1,5 @@
+interface:
+  display_name: "Using Superpowers"
+  short_description: "대화 시작 때 superpowers 스킬을 찾아 쓰는 규칙을 세우기"
+policy:
+  allow_implicit_invocation: true

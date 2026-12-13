@@ -1,0 +1,5 @@
+interface:
+  display_name: "Executing Plans"
+  short_description: "작성된 구현 계획을 이 세션에서 직접 단계별로 실행"
+policy:
+  allow_implicit_invocation: true

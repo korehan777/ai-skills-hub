@@ -1,0 +1,5 @@
+interface:
+  display_name: "Diagnosing Superpowers"
+  short_description: "superpowers 세션이 꼬인 이유를 기록으로 진단"
+policy:
+  allow_implicit_invocation: true

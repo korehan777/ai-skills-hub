@@ -1,0 +1,5 @@
+interface:
+  display_name: "Subagent-Driven Development"
+  short_description: "계획의 각 작업을 하위 에이전트에 맡기고 단계마다 검토"
+policy:
+  allow_implicit_invocation: true

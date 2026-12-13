@@ -1,0 +1,5 @@
+interface:
+  display_name: "Writing Plans"
+  short_description: "코드에 손대기 전에 작은 단계로 쪼갠 구현 계획 쓰기"
+policy:
+  allow_implicit_invocation: true

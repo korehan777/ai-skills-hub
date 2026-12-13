@@ -1,0 +1,5 @@
+interface:
+  display_name: "Writing Skills"
+  short_description: "새 스킬을 만들고 고치고 실제로 동작하는지 시험하기"
+policy:
+  allow_implicit_invocation: true

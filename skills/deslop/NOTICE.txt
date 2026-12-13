@@ -1,0 +1,20 @@
+deslop
+Copyright 2026 korehan777
+
+This skill is a modified version of the "deslop" skill from
+https://github.com/getsentry/skills (plugins/sentry-skills/skills/deslop),
+Copyright Sentry, licensed under the Apache License, Version 2.0 (LICENSE.txt).
+Upstream commit: be09e6dc1b4ae67c93d9ca551eb9c7ce99c95c83 (2026-01-09), the
+last version before Sentry replaced deslop with code-simplifier in
+c4fb3e72c3cec95c7d33012d2b6e6fc3b6400b02 (2026-01-14). Upstream no longer
+maintains this skill.
+
+Changes from upstream:
+- SKILL.md, Process: the default branch is found with the GitHub CLI if it is
+  installed, otherwise from git alone (origin/HEAD, then main, then master),
+  so the skill works without `gh`, in bash and in PowerShell.
+- SKILL.md, Process: when working directly on the default branch, or when the
+  branch diff is empty, review uncommitted changes (git diff HEAD) instead; a
+  scope named by the user takes precedence. Steps renumbered.
+- Added agents/openai.yaml (OpenAI Codex metadata), LICENSE.txt and this
+  NOTICE.txt.

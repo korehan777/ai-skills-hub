@@ -1,0 +1,5 @@
+interface:
+  display_name: "Systematic Debugging"
+  short_description: "고치기 전에 근본 원인부터 찾는 4단계 디버깅"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Code Simplifier"
+  short_description: "최근 고친 코드를 동작은 그대로 두고 읽기 쉽게 다듬기"
+policy:
+  allow_implicit_invocation: true

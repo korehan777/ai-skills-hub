@@ -1,0 +1,12 @@
+code-simplifier
+From https://github.com/getsentry/skills (skills/code-simplifier),
+Copyright Sentry, Apache License 2.0 (LICENSE.txt).
+Upstream commit: c6bfe453920f579a497019f3b03e8adbf182c32d (2026-12-11);
+skill last changed upstream at 24361e7958f9644d11f1de100654e3b04a509192 (2026-04-19).
+Sentry's skill is itself based on Anthropic's code-simplifier agent:
+https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-simplifier/agents/code-simplifier.md
+
+Changes from upstream:
+- SKILL.md unchanged.
+- Added agents/openai.yaml (OpenAI Codex metadata), LICENSE.txt and this
+  NOTICE.txt.

@@ -1,0 +1,20 @@
+# 기본으로는 설치하지 않는 선택 스킬. 한 줄에 "<묶음 이름> <스킬 이름>".
+# 기기에서 켜려면 그 기기의 include.txt(맥 ~/.ai-skills-hub/include.txt,
+# 윈도우 %USERPROFILE%\.ai-skills-hub\include.txt)에 묶음 이름이나 스킬 이름을 적고
+# 동기화 스크립트를 다시 실행한다. 여기 없는 스킬은 모든 기기에 기본으로 깔린다.
+
+# superpowers (obra/superpowers). verification-before-completion은 기본 스킬이라 여기 없다.
+superpowers brainstorming
+superpowers diagnosing-superpowers
+superpowers dispatching-parallel-agents
+superpowers executing-plans
+superpowers finishing-a-development-branch
+superpowers receiving-code-review
+superpowers requesting-code-review
+superpowers subagent-driven-development
+superpowers systematic-debugging
+superpowers test-driven-development
+superpowers using-git-worktrees
+superpowers using-superpowers
+superpowers writing-plans
+superpowers writing-skills
