@@ -16,5 +16,9 @@ Changes from upstream:
 - SKILL.md, Process: when working directly on the default branch, or when the
   branch diff is empty, review uncommitted changes (git diff HEAD) instead; a
   scope named by the user takes precedence. Steps renumbered.
+- Manual use only: SKILL.md frontmatter gains `disable-model-invocation: true`
+  (Claude Code) and agents/openai.yaml sets allow_implicit_invocation: false
+  (Codex), so the skill runs only when called by name. The three cleanup
+  skills overlap, and this keeps the agent from picking one on its own.
 - Added agents/openai.yaml (OpenAI Codex metadata), LICENSE.txt and this
   NOTICE.txt.

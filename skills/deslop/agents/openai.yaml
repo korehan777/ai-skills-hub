@@ -2,4 +2,4 @@ interface:
   display_name: "Deslop"
   short_description: "AI가 남긴 군더더기(뻔한 주석·과잉 방어 코드·억지 타입 변환) 걷어내기"
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

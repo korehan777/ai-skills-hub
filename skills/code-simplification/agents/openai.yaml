@@ -2,4 +2,4 @@ interface:
   display_name: "Code Simplification"
   short_description: "이유를 확인하고 한 번에 하나씩, 테스트로 확인하며 안전하게 단순화"
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

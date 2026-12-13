@@ -4,7 +4,11 @@ Copyright (c) 2025 Addy Osmani, MIT License (LICENSE.txt).
 Upstream commit: 57d90c8b288b6d87787e6451f24af6e095ef4488 (2026-12-02)
 
 Changes from upstream:
-- SKILL.md unchanged.
+- SKILL.md body unchanged; one frontmatter line added (below).
+- Manual use only: SKILL.md frontmatter gains `disable-model-invocation: true`
+  (Claude Code) and agents/openai.yaml sets allow_implicit_invocation: false
+  (Codex), so the skill runs only when called by name. The three cleanup
+  skills overlap, and this keeps the agent from picking one on its own.
 - Added agents/openai.yaml (OpenAI Codex metadata), LICENSE.txt and this
   NOTICE.txt.
 - Taken on its own, without the rest of agent-skills. The skill has no

@@ -7,6 +7,10 @@ Sentry's skill is itself based on Anthropic's code-simplifier agent:
 https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-simplifier/agents/code-simplifier.md
 
 Changes from upstream:
-- SKILL.md unchanged.
+- SKILL.md body unchanged; one frontmatter line added (below).
+- Manual use only: SKILL.md frontmatter gains `disable-model-invocation: true`
+  (Claude Code) and agents/openai.yaml sets allow_implicit_invocation: false
+  (Codex), so the skill runs only when called by name. The three cleanup
+  skills overlap, and this keeps the agent from picking one on its own.
 - Added agents/openai.yaml (OpenAI Codex metadata), LICENSE.txt and this
   NOTICE.txt.

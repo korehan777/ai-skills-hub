@@ -20,9 +20,9 @@ Claude Code와 OpenAI Codex에서 함께 쓰는 스킬 모음. 각 스킬은 `sk
 | [find-skills](skills/find-skills/SKILL.md) | 하고 싶은 일에 맞는 스킬을 찾아 주고 설치 명령까지 안내 |
 | [agent-browser](skills/agent-browser/SKILL.md) | AI가 브라우저를 직접 조작(페이지 열기·클릭·입력·스크린샷·자료 추출). 별도 프로그램 필요 |
 | [hyperframes-cli](skills/hyperframes-cli/SKILL.md) | HTML로 영상을 만드는 HyperFrames의 명령 실행(검사·미리보기·렌더). 짝 스킬 [hyperframes](skills/hyperframes/SKILL.md)와 함께 설치 |
-| [code-simplifier](skills/code-simplifier/SKILL.md) | 최근 고친 코드를 동작은 그대로 두고 읽기 쉽게 다듬기(중첩 줄이기·뻔한 주석·쓸데없는 감싸기 함수 정리) |
-| [deslop](skills/deslop/SKILL.md) | AI가 남긴 군더더기(뻔한 주석·과잉 try/catch·억지 타입 변환)만 변경분에서 걷어내기 |
-| [code-simplification](skills/code-simplification/SKILL.md) | 코드가 왜 있는지 먼저 확인하고, 한 번에 하나씩 테스트로 확인하며 안전하게 단순화 |
+| [code-simplifier](skills/code-simplifier/SKILL.md) | (직접 부를 때만) 최근 고친 코드를 동작은 그대로 두고 읽기 쉽게 다듬기(중첩 줄이기·뻔한 주석·쓸데없는 감싸기 함수 정리) |
+| [deslop](skills/deslop/SKILL.md) | (직접 부를 때만) AI가 남긴 군더더기(뻔한 주석·과잉 try/catch·억지 타입 변환)만 변경분에서 걷어내기 |
+| [code-simplification](skills/code-simplification/SKILL.md) | (직접 부를 때만) 코드가 왜 있는지 먼저 확인하고, 한 번에 하나씩 테스트로 확인하며 안전하게 단순화 |
 | **superpowers 묶음** (선택, 14개) | 계획→TDD→리뷰→마무리까지 개발 순서를 강제하는 스킬 묶음. 기본으로 꺼져 있다. [superpowers 묶음 사용법](#superpowers-묶음-사용법-선택) |
 
 ## 설치
@@ -703,7 +703,7 @@ foreach ($s in "hyperframes", "hyperframes-cli") {
 
 ## 코드 정리 스킬 사용법 (code-simplifier·deslop·code-simplification)
 
-AI가 코드를 고친 뒤 남기는 군더더기(뻔한 주석, 쓸데없는 try/catch·null 검사, 억지 타입 변환, 한 번만 쓰는 감싸기 함수, 깊은 if 중첩)를 걷어내고 읽기 쉽게 다듬는 세 스킬이다. 셋 다 **동작은 바꾸지 않는 것**이 원칙이다. 준비물은 따로 없다(git은 있어야 한다).
+AI가 코드를 고친 뒤 남기는 군더더기(뻔한 주석, 쓸데없는 try/catch·null 검사, 억지 타입 변환, 한 번만 쓰는 감싸기 함수, 깊은 if 중첩)를 걷어내고 읽기 쉽게 다듬는 세 스킬이다. 셋 다 **동작은 바꾸지 않는 것**이 원칙이고, **이름을 대고 직접 부를 때만** 쓴다. 준비물은 따로 없다(git은 있어야 한다).
 
 | 스킬 | 하는 일 | 범위 | 언제 |
 |---|---|---|---|
@@ -760,7 +760,7 @@ done
 | Claude Code | `/code-simplifier`, `/deslop`, `/code-simplification` 뒤에 할 일 |
 | OpenAI Codex | `$code-simplifier`, `$deslop`, `$code-simplification` 뒤에 할 일 (또는 `/skills`에서 고르기) |
 
-"코드 정리해 줘", "AI 찌꺼기 걷어내 줘", "이 함수 단순하게"처럼 말하면 이름을 대지 않아도 쓴다. 셋이 겹치므로 어느 것을 쓸지 정해 두고 싶으면 이름을 대고 부른다.
+**셋 다 직접 부를 때만 쓴다.** "코드 정리해 줘"처럼 이름 없이 말하면 이 스킬들은 잡히지 않고 AI가 평소대로 처리한다. 셋이 하는 일이 겹쳐서, AI가 아무거나 골라 쓰거나 여럿을 섞어 쓰지 않도록 일부러 막아 두었다. 쓰려면 반드시 이름을 대고 부른다.
 
 ```text
 /code-simplifier 방금 만든 HWPX 빌더 함수들 읽기 쉽게 다듬어 줘. 동작은 바꾸지 말고.
@@ -769,6 +769,15 @@ done
 ```
 
 권하는 순서: 기능 구현 → `code-simplifier`(모양 다듬기) → `deslop`(커밋 직전 찌꺼기 청소) → `verification-before-completion`(검사 실행 후 완료 보고). 오래된 코드를 손볼 때는 `code-simplification`.
+
+**한 번에 하나만 부른다.** 스킬은 AI가 읽는 지침서라서, 둘 이상을 한꺼번에 부르면 범위(변경분만 / 최근 코드만 / 지정한 곳)와 진행 방식(하나씩 테스트 / 한꺼번에 다듬기)이 섞여 결과를 예측하기 어렵다. 위 순서처럼 단계마다 하나씩 부른다.
+
+바이브 코딩으로 여러 세션에 걸쳐 엉키고 중복이 쌓인 코드라면 `code-simplification`부터 쓴다. 나머지 둘은 최근 변경분만 보기 때문에 이미 커밋된 찌꺼기에는 손이 닿지 않는다. 시작 전에 지금 상태를 커밋해 두고, 가장 엉킨 파일 하나부터 맡긴다.
+
+```text
+/code-simplification scripts/rename.py가 여러 번 고치면서 중복과 죽은 코드가 쌓였어.
+먼저 지금 동작을 확인할 테스트를 만들고, 한 번에 하나씩 정리해 줘. 기능은 바꾸지 마.
+```
 
 ### 스킬별로 알아 둘 점
 
@@ -811,6 +820,7 @@ done
 
 ### 출처
 
+- 세 스킬 공통: 직접 부를 때만 쓰도록 설정 두 줄을 바꿨다(`SKILL.md`에 `disable-model-invocation: true`, `agents/openai.yaml`에 `allow_implicit_invocation: false`). 저절로 쓰이게 되돌리려면 이 두 줄을 지우거나 `true`로 바꾼다.
 - code-simplifier: [getsentry/skills](https://github.com/getsentry/skills)의 `skills/code-simplifier`(Apache-2.0). 앤트로픽의 [code-simplifier 에이전트](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier)를 바탕으로 한 것이다. 본문은 그대로다. [NOTICE.txt](skills/code-simplifier/NOTICE.txt)
 - deslop: [getsentry/skills](https://github.com/getsentry/skills)에 있던 `deslop`(Apache-2.0). Sentry는 2026년 1월 이 스킬을 빼고 code-simplifier로 바꿨으므로, 빠지기 직전 판을 가져왔다. 원본은 더 이상 관리되지 않는다. 기준 브랜치 찾기(`gh` 없이도)와 main에서 바로 작업할 때의 범위를 고쳤다. [NOTICE.txt](skills/deslop/NOTICE.txt)
 - code-simplification: [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)의 `skills/code-simplification`(MIT). 본문은 그대로다. [NOTICE.txt](skills/code-simplification/NOTICE.txt)
