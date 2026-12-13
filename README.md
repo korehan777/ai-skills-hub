@@ -25,6 +25,7 @@ Claude Code와 OpenAI Codex에서 함께 쓰는 스킬 모음. 각 스킬은 `sk
 | [code-simplification](skills/code-simplification/SKILL.md) | (직접 부를 때만) 코드가 왜 있는지 먼저 확인하고, 한 번에 하나씩 테스트로 확인하며 안전하게 단순화 |
 | [performance-optimization](skills/performance-optimization/SKILL.md) | (직접 부를 때만) 먼저 재고, 가장 느린 곳 하나만 고치고, 다시 재서 빨라졌을 때만 남기기. 서버의 DB 조회·캐시·연결 문제까지 |
 | [observability-and-instrumentation](skills/observability-and-instrumentation/SKILL.md) | (직접 부를 때만) 운영 중 동작이 보이도록 기록·수치·경보를 심기. 어디가 느린지·왜 멈췄는지 모를 때 먼저 |
+| [regression-guard](skills/regression-guard/SKILL.md) | (직접 부를 때만) 어제 되던 기능이 오늘 깨졌을 때(회귀): 원인을 가르고, 고치기 전에 회귀 테스트를 걸고, 다시 안 오게 막기 |
 | **superpowers 묶음** (선택, 14개) | 계획→TDD→리뷰→마무리까지 개발 순서를 강제하는 스킬 묶음. 기본으로 꺼져 있다. [superpowers 묶음 사용법](#superpowers-묶음-사용법-선택) |
 
 ## 설치
@@ -955,6 +956,106 @@ done
 ### 출처
 
 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)(MIT, 커밋 57d90c8, 2026-12-02)의 `skills/performance-optimization`, `skills/observability-and-instrumentation`. 본문과 `references/` 참고 파일은 그대로 두었고, 직접 부를 때만 쓰도록 설정 두 줄을 바꿨다(`SKILL.md`에 `disable-model-invocation: true`, `agents/openai.yaml`에 `allow_implicit_invocation: false`). [performance-optimization NOTICE.txt](skills/performance-optimization/NOTICE.txt), [observability-and-instrumentation NOTICE.txt](skills/observability-and-instrumentation/NOTICE.txt)
+
+## regression-guard 사용법 (회귀 지킴이)
+
+어제까지 되던 기능이 오늘 깨졌을 때 쓰는 스킬이다. 이 저장소에서 직접 만들었다. 회귀를 다루는 기존 스킬(`diagnosing-bugs`, `tdd`, `verification-before-completion`)의 핵심을 "어제는 됐다"는 상황에 맞춰 한 순서로 묶었다. 코드를 직접 읽지 못해도 판단할 수 있게 쉬운 말로 보고한다.
+
+| 단계 | 하는 일 |
+|---|---|
+| 0. 안전 | 원인을 밝히기 전에는 아무것도 고치지 않는다. 고칠 때는 작업 브랜치에서. 실제 DB·외부 API·비밀값은 쓰지도 출력하지도 않는다 |
+| 1. 증상 고정 | 오류를 그대로 적고, 증상을 다시 볼 수 있는 가장 짧은 방법과 "마지막 정상 시점"을 정한다 |
+| 2. 회귀인가 변경 유실인가 | 어제 고친 커밋이 지금 코드에 살아 있는지 본다. 사라졌으면 회귀가 아니라 **변경 유실**이다. 찾아서 복구 방법을 제안하고 멈춘다 |
+| 3. 코드인가 바깥인가 | 마지막 정상 커밋을 별도 폴더에 꺼내 돌려 본다. 되면 코드 탓 → 커밋을 반씩 나눠 범인을 찾는다(`git bisect`). 안 되면 패키지·설정·데이터·외부 서비스·디스크를 비교한다 |
+| 4. 회귀 테스트 먼저 | 고치기 전에 증상을 재현하는 테스트를 만들고 실패를 확인한다 |
+| 5. 고치기 | 원인만 최소로 고친다. 고친 것을 잠깐 되돌리면 테스트가 실패하고, 복원하면 통과하는지까지 본다 |
+| 6. 다시 오지 않게 | 테스트를 남기고, `docs/REGRESSIONS.md`에 기록하고, 테스트 자동 실행(GitHub Actions)이 없으면 설정을 제안한다 |
+| 7. 보고 | 무엇이 깨졌나 / 왜 / 무엇을 고쳤나 / 다시 안 오게 한 장치 / 사람이 할 일을 표로 |
+
+**직접 부를 때만** 쓴다. "고장 났어"처럼 말하면 저절로 잡히는 `diagnosing-bugs`와 섞이지 않게 하려는 것이다. 둘의 차이: `diagnosing-bugs`는 원인 모를 버그 일반을 다루고, `regression-guard`는 "어제는 됐다"는 단서를 이용해 정상 버전과 비교하는 데서 시작한다.
+
+### 설치
+
+동기화 스크립트를 쓰는 기기는 다음 실행 때 저절로 깔린다. 기본 스킬이라 따로 켤 필요가 없다.
+
+윈도우(PowerShell):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\GitHub\ai-skills-hub\scripts\sync.ps1"
+```
+
+맥(터미널):
+
+```bash
+bash ~/GitHub/ai-skills-hub/scripts/sync.sh
+```
+
+스크립트 없이 손으로 넣을 때는 저장소를 내려받은 폴더에서:
+
+윈도우(PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills", "$env:USERPROFILE\.agents\skills" | Out-Null
+Copy-Item -Recurse "ai-skills-hub\skills\regression-guard" "$env:USERPROFILE\.claude\skills\"   # Claude Code
+Copy-Item -Recurse "ai-skills-hub\skills\regression-guard" "$env:USERPROFILE\.agents\skills\"   # Codex
+```
+
+맥(터미널):
+
+```bash
+mkdir -p ~/.claude/skills ~/.agents/skills
+cp -R ai-skills-hub/skills/regression-guard ~/.claude/skills/    # Claude Code
+cp -R ai-skills-hub/skills/regression-guard ~/.agents/skills/    # Codex
+```
+
+**서버에서 쓰려면** 서버에도 있어야 한다. 서버에 접속해 작업한다면 서버 터미널에서 허브를 받아 `sync.sh`를 실행한다. Codex 클라우드 작업이라면 프로젝트 저장소 안 `.agents/skills/`와 `.claude/skills/`에 이 폴더를 복사해 커밋한다.
+
+새 세션부터 잡힌다. Claude Code는 `/`를 쳤을 때 나오는 목록에, Codex는 `/skills` 목록에 이름이 뜨면 된 것이다.
+
+### 쓰는 법
+
+| | 부르는 법 |
+|---|---|
+| Claude Code | `/regression-guard` 뒤에 증상 |
+| OpenAI Codex | `$regression-guard` 뒤에 증상 (또는 `/skills`에서 고르기) |
+
+증상은 구체적일수록 빠르다. 무엇이 / 어떻게 이상한지 / 오류 메시지 그대로 / 언제까지 됐는지.
+
+```text
+/regression-guard
+어제 저녁까지 잘 되던 [기능]이 오늘 아침부터 [증상]으로 동작해.
+오류 메시지: [그대로 붙여 넣기]
+어제 마지막으로 서버에 반영한 버전은 [버전 번호, 모르면 "모름"]이야.
+```
+
+끝나면 7단계 보고 표가 나온다. "사람이 할 일" 칸(작업 브랜치 합치기, 서비스 재시작, 키 갱신 등)만 직접 하면 된다.
+
+### 알아 둘 점
+
+- 2단계에서 **변경 유실**로 판정되면 거기서 멈춘다. 노트북과 데스크톱을 오가며 작업할 때 자주 생긴다. 막는 습관: 작업 시작 전 `git pull`, 기기를 바꾸기 전 커밋·푸시.
+- 3단계에서 마지막 정상 버전을 **별도 폴더**(`git worktree`)에 꺼내 시험하므로 운영 폴더는 건드리지 않는다. 끝나면 그 폴더를 정리한다.
+- 원인이 키 만료·외부 장애·사용량 한도처럼 **바깥 사정**이면 코드를 고치지 않고, 사람이 할 조치만 안내한다.
+- 회귀 테스트를 걸 알맞은 자리가 없으면 억지로 걸지 않고 "구조상 묶을 수 없다"를 보고한다. 그 부분은 구조 개선이 필요하다는 신호다.
+- 성능이 어제보다 느려진 경우에도 쓴다. 이때는 속도를 숫자로 재서 비교하고, 고치는 일은 원하면 `performance-optimization`으로 넘긴다.
+- 6단계의 테스트 자동 실행 설정은 제안만 하고, 원한다고 답해야 만든다.
+
+### 제거
+
+동기화 스크립트를 쓰는 기기는 제외 목록(`exclude.txt`)에 `regression-guard`를 적고 스크립트를 다시 실행한다. 손으로 지울 때:
+
+윈도우(PowerShell):
+
+```powershell
+Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\regression-guard", "$env:USERPROFILE\.agents\skills\regression-guard" -ErrorAction SilentlyContinue
+```
+
+맥(터미널):
+
+```bash
+rm -rf ~/.claude/skills/regression-guard ~/.agents/skills/regression-guard
+```
+
+프로젝트에 생긴 회귀 테스트와 `docs/REGRESSIONS.md`는 지우지 않는다. 그것이 회귀를 막는 장치다.
 
 ## superpowers 묶음 사용법 (선택)
 
