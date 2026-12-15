@@ -1,0 +1,5 @@
+interface:
+  display_name: "Orca Android Emulator"
+  short_description: "안드로이드 기기·에뮬레이터를 adb로 Orca 안에서 조작"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,19 @@
+orca-emulator-android
+From https://github.com/stablyai/orca (skills/orca-emulator-android),
+Copyright (c) 2026 Lovecast Inc., MIT License (LICENSE.txt).
+Upstream commit: f33e3d679029791d3403755f876f9d43cf7d0af5 (2026-12-14)
+
+Changes from upstream:
+- SKILL.md unchanged.
+- Added agents/openai.yaml (OpenAI Codex metadata), LICENSE.txt and this
+  NOTICE.txt.
+- SKILL.md frontmatter declares `license: Apache-2.0` for this skill, while
+  the repository as a whole is MIT (LICENSE.txt). Both texts are included:
+  LICENSE.txt (MIT, repository) and LICENSE-APACHE.txt (Apache-2.0, as
+  declared in SKILL.md).
+- Stored in this repository only. It is in the optional bundle "orca"
+  (optional.txt), so the sync scripts do not install it on any device until
+  that device lists "orca" (or the skill name) in its include.txt.
+- Needs the Orca app (https://onorca.dev) and its `orca` command. The skill
+  is a discovery stub that loads the version-matched guide from the Orca
+  executable; without Orca it does nothing useful.

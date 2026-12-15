@@ -1,0 +1,5 @@
+interface:
+  display_name: "Orca Linear"
+  short_description: "Orca에 연결한 Linear 티켓을 읽고 상태·댓글 갱신"
+policy:
+  allow_implicit_invocation: true

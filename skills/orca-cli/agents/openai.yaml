@@ -1,0 +1,5 @@
+interface:
+  display_name: "Orca CLI"
+  short_description: "Orca의 worktree·터미널·내장 브라우저를 orca 명령으로 조작, 다른 에이전트에 일 넘기기"
+policy:
+  allow_implicit_invocation: true

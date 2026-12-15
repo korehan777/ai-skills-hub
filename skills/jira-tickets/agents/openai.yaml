@@ -1,0 +1,5 @@
+interface:
+  display_name: "Jira Tickets (old name)"
+  short_description: "orca-jira의 옛 이름. 예전 설치와 맞추려고 남긴 것"
+policy:
+  allow_implicit_invocation: true

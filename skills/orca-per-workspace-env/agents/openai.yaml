@@ -1,0 +1,5 @@
+interface:
+  display_name: "Orca Workspace Env"
+  short_description: "작업 공간마다 새로 만드는 실행 환경(클라우드·VM·SSH·컨테이너) 설정"
+policy:
+  allow_implicit_invocation: true

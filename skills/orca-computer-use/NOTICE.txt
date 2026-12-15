@@ -1,0 +1,15 @@
+orca-computer-use
+From https://github.com/stablyai/orca (skills/orca-computer-use),
+Copyright (c) 2026 Lovecast Inc., MIT License (LICENSE.txt).
+Upstream commit: f33e3d679029791d3403755f876f9d43cf7d0af5 (2026-12-14)
+
+Changes from upstream:
+- SKILL.md unchanged.
+- Added agents/openai.yaml (OpenAI Codex metadata), LICENSE.txt and this
+  NOTICE.txt.
+- Stored in this repository only. It is in the optional bundle "orca"
+  (optional.txt), so the sync scripts do not install it on any device until
+  that device lists "orca" (or the skill name) in its include.txt.
+- Needs the Orca app (https://onorca.dev) and its `orca` command. The skill
+  is a discovery stub that loads the version-matched guide from the Orca
+  executable; without Orca it does nothing useful.

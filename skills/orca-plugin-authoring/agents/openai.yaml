@@ -1,0 +1,5 @@
+interface:
+  display_name: "Orca Plugin Authoring"
+  short_description: "Orca 플러그인(테마·패널·명령 등) 만들고 고치고 배포"
+policy:
+  allow_implicit_invocation: true

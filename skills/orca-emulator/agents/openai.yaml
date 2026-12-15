@@ -1,0 +1,5 @@
+interface:
+  display_name: "Orca iOS Emulator"
+  short_description: "맥에서 iOS 시뮬레이터를 Orca 안에서 조작"
+policy:
+  allow_implicit_invocation: true

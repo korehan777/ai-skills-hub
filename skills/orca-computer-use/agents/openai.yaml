@@ -1,0 +1,5 @@
+interface:
+  display_name: "Orca Computer Use"
+  short_description: "orca computer로 다른 앱 창을 뒤에서 조작(클릭·입력·화면 캡처)"
+policy:
+  allow_implicit_invocation: true

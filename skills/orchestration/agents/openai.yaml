@@ -1,0 +1,5 @@
+interface:
+  display_name: "Orca Orchestration"
+  short_description: "일을 Orca 일꾼 에이전트들에 나눠 맡기고 결과를 거두며 감독하기"
+policy:
+  allow_implicit_invocation: true

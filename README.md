@@ -2,7 +2,7 @@
 
 Claude Code와 OpenAI Codex에서 함께 쓰는 스킬 모음. 각 스킬은 `skills/<이름>/` 폴더 하나이고, `SKILL.md`(공통)와 `agents/openai.yaml`(Codex용 표시 정보)을 담는다.
 
-대부분의 스킬은 모든 기기에 기본으로 깔린다. [optional.txt](optional.txt)에 적힌 **선택 묶음**(지금은 superpowers)은 기기마다 켜야 깔린다([선택 묶음 켜기](#선택-묶음-켜기-includetxt)).
+대부분의 스킬은 모든 기기에 기본으로 깔린다. [optional.txt](optional.txt)에 적힌 **선택 묶음**(지금은 superpowers, orca, orca-legacy)은 기기마다 켜야 깔린다([선택 묶음 켜기](#선택-묶음-켜기-includetxt)).
 
 ## 스킬
 
@@ -27,6 +27,7 @@ Claude Code와 OpenAI Codex에서 함께 쓰는 스킬 모음. 각 스킬은 `sk
 | [observability-and-instrumentation](skills/observability-and-instrumentation/SKILL.md) | (직접 부를 때만) 운영 중 동작이 보이도록 기록·수치·경보를 심기. 어디가 느린지·왜 멈췄는지 모를 때 먼저 |
 | [regression-guard](skills/regression-guard/SKILL.md) | (직접 부를 때만) 어제 되던 기능이 오늘 깨졌을 때(회귀): 원인을 가르고, 고치기 전에 회귀 테스트를 걸고, 다시 안 오게 막기 |
 | **superpowers 묶음** (선택, 14개) | 계획→TDD→리뷰→마무리까지 개발 순서를 강제하는 스킬 묶음. 기본으로 꺼져 있다. [superpowers 묶음 사용법](#superpowers-묶음-사용법-선택) |
+| **orca 묶음** (선택, 9개 + 옛 이름 2개) | Orca 앱(여러 코딩 에이전트를 병렬로 돌리는 작업 환경)을 AI가 조작하게 하는 스킬. **저장만 해 두었고 기본으로 깔리지 않는다.** [Orca 묶음 안내](#orca-묶음-안내-선택-저장만)
 
 ## 설치
 
@@ -36,7 +37,7 @@ Claude Code와 OpenAI Codex에서 함께 쓰는 스킬 모음. 각 스킬은 `sk
 
 - 바뀐 스킬만 다시 복사하고, hub에서 빠진 스킬은 지운다.
 - `ar_s`처럼 hub에 없는 스킬 폴더는 건드리지 않는다.
-- 선택 묶음(`optional.txt`, 지금은 superpowers)은 그 기기의 `include.txt`에 적었을 때만 깐다.
+- 선택 묶음(`optional.txt`, 지금은 superpowers, orca, orca-legacy)은 그 기기의 `include.txt`에 적었을 때만 깐다.
 
 **처음 한 번 (기기마다)**
 
@@ -1218,3 +1219,97 @@ done
 ### 출처
 
 [obra/superpowers](https://github.com/obra/superpowers) v7.1.0(커밋 522986d, 2026-12-11)의 `skills/` 15개(MIT). 스킬 파일은 그대로 두었고, 각 폴더에 Codex용 `agents/openai.yaml`(한국어 설명), `LICENSE.txt`, `NOTICE.txt`를 더했다. 플러그인의 시작 훅(hooks)과 다른 프로그램용 설정은 넣지 않았다. 새 판이 나오면 "superpowers를 최신판으로 갱신해 줘"라고 하면 된다.
+
+## Orca 묶음 안내 (선택, 저장만)
+
+[stablyai/orca](https://github.com/stablyai/orca)(MIT)의 `skills/` 폴더에 있는 스킬 11개를 **저장만** 해 두었다. 두 선택 묶음(`orca`, `orca-legacy`)이라 동기화 스크립트를 실행해도 **어느 기기에도 깔리지 않는다.** 그 기기의 `include.txt`에 묶음 이름을 적어야 깔린다.
+
+### Orca가 무엇인가
+
+Orca는 스킬이 아니라 **데스크톱 앱**이다(맥·윈도우·리눅스, 휴대폰 동반 앱 있음). Claude Code, Codex 같은 코딩 에이전트 여러 개를 한 화면에서 동시에 돌리되, 각각을 서로 분리된 git worktree에서 돌린다. 각 에이전트는 내 요금제로 쓴다.
+
+- 같은 프롬프트를 여러 에이전트에 맡기고 결과를 비교해 나은 것을 합친다.
+- SSH로 다른 컴퓨터(예: 맥미니)에서 에이전트를 돌린다.
+- Claude·Codex 사용량과 한도 초기화 시각을 보고, 계정을 바꾼다.
+- 휴대폰으로 진행 상황을 보고 지시한다.
+
+여기 저장한 스킬들은 **그 앱을 AI가 조작하게 하는 리모컨**이다. 스킬 본문은 사용 설명서가 아니라, 설치된 Orca 실행 파일에서 그 버전에 맞는 안내를 불러오는 짧은 연결 파일이다. 그래서 **Orca 앱이 없으면 깔아도 쓸모가 없다.**
+
+### 들어 있는 스킬
+
+**`orca` 묶음 (현재 이름, 9개)**
+
+| 스킬 | 하는 일 |
+|---|---|
+| orca-cli | `orca` 명령으로 Orca의 worktree·터미널·저장소·내장 브라우저를 조작한다. "다른 에이전트에게 넘겨"처럼 일을 넘길 때도 쓴다 |
+| orchestration | 일을 Orca 일꾼 에이전트 여러 개에 나눠 맡기고, 결과를 거두고, 감독한다(작업 순서, 질문·답, 결정 대기) |
+| orca-computer-use | `orca computer`로 다른 앱 창을 뒤에서 조작한다(클릭·입력·메뉴·화면 캡처). 명령으로 할 수 없을 때만 |
+| orca-emulator | 맥에서 iOS 시뮬레이터를 Orca 안에서 조작한다 |
+| orca-emulator-android | 안드로이드 기기·에뮬레이터를 adb로 Orca 안에서 조작한다 |
+| orca-jira | Orca에 연결한 Jira 이슈를 읽고, 상태를 바꾸고, 완료 댓글을 단다 |
+| orca-linear | Orca에 연결한 Linear 티켓을 읽고, 상태를 바꾸고, 완료 댓글을 단다 |
+| orca-per-workspace-env | 작업 공간마다 새로 만드는 실행 환경(클라우드 샌드박스, VM, SSH 호스트, 로컬 컨테이너)을 설정·점검한다 |
+| orca-plugin-authoring | Orca 플러그인(테마, 패널, 명령, 편집기 등)을 만들고 고치고 배포한다 |
+
+**`orca-legacy` 묶음 (옛 이름, 2개)**
+
+| 스킬 | 무엇인가 |
+|---|---|
+| linear-tickets | `orca-linear`의 옛 이름 |
+| jira-tickets | `orca-jira`의 옛 이름 |
+
+원본에서 예전 설치와 맞추려고 남겨 둔 것이다. `orca`와 함께 켜면 같은 스킬이 두 번 잡히므로 따로 묶어 두었다. 보통은 켤 일이 없다.
+
+### 나중에 쓰고 싶어지면 (켜기)
+
+1. 그 기기에 Orca 앱을 먼저 설치한다: https://onorca.dev/download (맥은 `brew install --cask stablyai/orca/orca`로도 된다)
+2. 그 기기의 켜기 목록에 `orca`를 적고 동기화 스크립트를 실행한다.
+
+윈도우(PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.ai-skills-hub" | Out-Null
+Add-Content -Encoding utf8 "$env:USERPROFILE\.ai-skills-hub\include.txt" "orca"
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\GitHub\ai-skills-hub\scripts\sync.ps1"
+```
+
+맥(터미널):
+
+```bash
+mkdir -p ~/.ai-skills-hub
+echo orca >> ~/.ai-skills-hub/include.txt
+bash ~/GitHub/ai-skills-hub/scripts/sync.sh
+```
+
+필요한 스킬만 켜려면 묶음 이름 대신 스킬 이름(예: `orca-cli`, `orchestration`)을 한 줄씩 적는다.
+
+> **다른 경로로 이미 깔았다면 켜지 않는다.** `npx skills add stablyai/orca ...` 같은 명령이나 Orca 앱 쪽 안내로 Orca 스킬을 이미 깔았다면, 여기 묶음은 켜지 않는다. 같은 스킬이 두 번 잡힌다. 스킬 본문은 설치된 Orca 실행 파일에서 그 버전에 맞는 안내를 불러오므로, 어느 경로로 깔든 실제 지침은 앱 버전을 따른다.
+
+### 알아 둘 점
+
+- `orca-cli`, `orchestration` 등은 이름을 대지 않아도, Orca·worktree·"다른 에이전트에게 넘겨" 같은 말이 나오면 저절로 쓰이게 되어 있다(원본 그대로). 켜 둔 기기에서만 해당된다.
+- 에이전트를 여럿 병렬로 돌리면 사용량이 빨리 닳는다. 결과를 비교하고 합치는 판단은 사람 몫으로 남는다.
+- superpowers의 `using-git-worktrees`·`dispatching-parallel-agents`와 하는 일이 겹친다. 두 묶음을 같은 기기에서 함께 켜지 않는 편이 낫다.
+- `orca-jira`·`orca-linear`는 티켓 내용을 "믿을 수 없는 자료"로 다루고 지시로 따르지 않게 되어 있다(원본 규칙).
+
+### 끄기 (제거)
+
+켜기 목록에서 `orca` 줄을 지우거나 앞에 `#`을 붙이고 동기화 스크립트를 다시 실행한다. 이 스크립트가 깐 Orca 스킬만 두 스킬 폴더에서 지워진다.
+
+윈도우(PowerShell):
+
+```powershell
+notepad "$env:USERPROFILE\.ai-skills-hub\include.txt"     # orca 줄을 지우고 저장
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\GitHub\ai-skills-hub\scripts\sync.ps1"
+```
+
+맥(터미널):
+
+```bash
+sed -i '' 's/^orca$/# orca/' ~/.ai-skills-hub/include.txt
+bash ~/GitHub/ai-skills-hub/scripts/sync.sh
+```
+
+### 출처
+
+[stablyai/orca](https://github.com/stablyai/orca)(Copyright (c) 2026 Lovecast Inc., MIT, 커밋 f33e3d6, 2026-12-14)의 `skills/` 11개. 스킬 파일은 그대로 두었고, 각 폴더에 Codex용 `agents/openai.yaml`(한국어 설명), `LICENSE.txt`, `NOTICE.txt`를 더했다. `orca-emulator`·`orca-emulator-android`는 본문 머리말에 Apache-2.0이라고 따로 적혀 있어 `LICENSE-APACHE.txt`도 함께 넣었다. 앱 내부 자원 폴더의 `orca-chat-visuals`는 앱이 스스로 쓰는 것이라 넣지 않았다.
